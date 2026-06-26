@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS SCALPER — Multi-Pair Dashboard</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #141a24; --panel2: #1b2332; --line: #263141;
+    --txt: #e6edf3; --muted: #8b98a9; --green: #2ecc71; --red: #ff5a5a;
+    --yellow: #f5c451; --cyan: #38bdf8; --accent: #6366f1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--txt);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px;
+  }
+  header {
+    display: flex; align-items: center; gap: 14px; padding: 14px 22px;
+    border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: 1px; font-weight: 700; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .spacer { flex: 1; }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--panel2);
+  }
+  .badge.mode-PAPER, .badge.mode-SIMULATE { color: var(--cyan); border-color: #1e4d63; }
+  .badge.mode-LIVE { color: var(--red); border-color: #5e2330; }
+  .badge.mode-SANDBOX { color: var(--yellow); border-color: #5a4a1e; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.off { background: #4a5568; }
+
+  main { padding: 18px 22px; max-width: 1280px; margin: 0 auto; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.grow { flex: 1; min-width: 220px; }
+  .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .field input, .field select {
+    background: var(--panel2); color: var(--txt); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 90px; width: 100%;
+  }
+  button {
+    border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px;
+    font-weight: 600; cursor: pointer; transition: opacity .15s;
+  }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btn-start { background: var(--green); color: #06241a; }
+  .btn-stop { background: var(--red); color: #2a0b0b; }
+  .msg { font-size: 12px; width: 100%; margin-top: 2px; }
+  .msg.err { color: var(--red); } .msg.ok { color: var(--green); }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+  }
+  .card .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .card .v { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+
+  .section-title { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 22px 0 10px; display: flex; gap: 8px; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.open-row { background: rgba(99,102,241,.08); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+  .pill.BUY { background: rgba(46,204,113,.16); color: var(--green); }
+  .pill.WAIT { background: rgba(139,152,169,.14); color: var(--muted); }
+  .rg { font-size: 11px; padding: 1px 8px; border-radius: 6px; }
+  .rg.trending { background: rgba(56,189,248,.14); color: var(--cyan); }
+  .rg.volatile { background: rgba(245,196,81,.16); color: var(--yellow); }
+  .rg.ranging { background: var(--panel2); color: var(--muted); }
+  .scorecell { display: flex; align-items: center; gap: 8px; }
+  .minibar { width: 60px; height: 6px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
+  .minibar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+  .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .feed { max-height: 240px; overflow-y: auto; }
+  .feed .row { display: flex; gap: 10px; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .feed .row time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  @media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>NEXUS&nbsp;SCALPER</h1>
+  <span class="sub">Coinbase Multi-Pair Scanner</span>
+  <span class="spacer"></span>
+  <span id="mode" class="badge">—</span>
+  <span class="badge"><span id="run-dot" class="dot off"></span><span id="run-text">Idle</span></span>
+</header>
+
+<main>
+  <div class="controls">
+    <div class="field">
+      <label>Mode</label>
+      <select id="in-mode">
+        <option value="simulate">Simulate (offline)</option>
+        <option value="paper" selected>Paper (live feed)</option>
+        <option value="live">Live (real money)</option>
+      </select>
+    </div>
+    <div class="field grow">
+      <label>Pairs (comma-separated · blank = scan all defaults)</label>
+      <input id="in-pairs" placeholder="blank = BTC,ETH,SOL,XRP,DOGE,AVAX,LINK,LTC,ADA,DOT,BCH,UNI,AAVE,XLM,ATOM,ETC" />
+    </div>
+    <div class="field"><label>Max open</label><input id="in-concurrent" type="number" value="3" min="1" max="10" /></div>
+    <div class="field"><label>Capital $</label><input id="in-capital" type="number" value="500" /></div>
+    <div class="field"><label>Profit target $</label><input id="in-target" type="number" value="300" /></div>
+    <div class="field"><label>Session hrs</label><input id="in-hours" type="number" value="24" min="1" max="168" /></div>
+    <div class="field"><label>Min score</label><input id="in-minscore" type="number" value="6" min="0" max="11" /></div>
+    <div class="field">
+      <label>Sensitivity</label>
+      <select id="in-sens">
+        <option value="normal" selected>Normal (big moves only)</option>
+        <option value="active">Active (moderate moves)</option>
+        <option value="aggressive">Aggressive (small moves)</option>
+      </select>
+    </div>
+    <div class="field"><label>Hold max (min)</label><input id="in-hold" type="number" value="15" min="0" /></div>
+    <div class="field"><label>Cooldown (s)</label><input id="in-cooldown" type="number" value="60" min="0" /></div>
+    <div class="field"><label>Trailing %</label><input id="in-trail" type="number" value="0.6" min="0" step="0.1" /></div>
+    <div class="field">
+      <label>Order type</label>
+      <select id="in-ordertype">
+        <option value="taker" selected>Taker (fast, 0.60%)</option>
+        <option value="maker">Maker post-only (0.40%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Coinbase One</label>
+      <select id="in-cbone">
+        <option value="0" selected>No (full fees)</option>
+        <option value="25">Yes (−25% fees)</option>
+      </select>
+    </div>
+    <button id="btn-start" class="btn-start">▶ Start</button>
+    <button id="btn-stop" class="btn-stop" disabled>■ Stop</button>
+    <span id="msg" class="msg"></span>
+  </div>
+
+  <div class="kpis">
+    <div class="card"><div class="k">Session profit</div><div class="v" id="profit">$0.00</div></div>
+    <div class="card"><div class="k">Balance</div><div class="v" id="balance">—</div></div>
+    <div class="card"><div class="k">Open positions</div><div class="v" id="open">0 / 0</div></div>
+    <div class="card"><div class="k">Trades · win rate</div><div class="v" id="trades">0 · 0%</div></div>
+    <div class="card"><div class="k">Time left</div><div class="v" id="remaining">—</div></div>
+    <div class="card">
+      <div class="k">Round-trip fee · break-even</div>
+      <div class="v" id="fee">—</div>
+      <div class="k" style="margin-top:8px" id="feenote"></div>
+    </div>
+  </div>
+
+  <div class="section-title">Open positions</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>Pair</th><th class="num">Entry</th><th class="num">Take profit</th>
+        <th class="num">Stop loss</th><th class="num">Size</th>
+        <th class="num">Live PnL</th><th class="num">Age</th>
+      </tr></thead>
+      <tbody id="pos-body"><tr><td colspan="7" class="muted">No open positions.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">
+    Market scan <span id="scan-count" class="muted"></span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>Pair</th><th class="num">Price</th><th>Score</th>
+        <th>Regime</th><th class="num">ATR/min</th><th>Action</th>
+        <th class="num">TP / SL</th><th></th>
+      </tr></thead>
+      <tbody id="scan-body"><tr><td colspan="8" class="muted">Not started.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">Activity</div>
+  <div class="tablewrap feed" id="feed"><div class="row"><span class="muted">No activity yet.</span></div></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmtUsd = (n, d=2) => n == null ? "—" :
+  "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtSigned = n => (n == null ? "—" : (n >= 0 ? "+" : "") + Number(n).toFixed(2));
+const cls = n => n > 0 ? "pos" : n < 0 ? "neg" : "";
+const fmtPrice = n => n == null ? "—" :
+  "$" + Number(n).toLocaleString("en-US", {maximumFractionDigits: n < 10 ? 4 : 2});
+const fmtAge = s => { const m = Math.floor(s/60), ss = s%60; return `${m}m ${String(ss).padStart(2,"0")}s`; };
+const fmtRemaining = s => { const h = Math.floor(s/3600), m = Math.floor((s%3600)/60); return `${h}h ${String(m).padStart(2,"0")}m`; };
+
+function renderPositions(positions) {
+  const body = $("pos-body");
+  if (!positions || positions.length === 0) {
+    body.innerHTML = `<tr><td colspan="7" class="muted">No open positions.</td></tr>`; return;
+  }
+  body.innerHTML = positions.map(p => `
+    <tr>
+      <td><b>${p.pair}</b></td>
+      <td class="num">${fmtPrice(p.entry_price)}</td>
+      <td class="num pos">${fmtPrice(p.tp_price)}</td>
+      <td class="num neg">${fmtPrice(p.sl_price)}</td>
+      <td class="num">${Number(p.base_size).toPrecision(4)}</td>
+      <td class="num ${cls(p.live_pnl)}">${fmtSigned(p.live_pnl)}</td>
+      <td class="num">${fmtAge(p.age_seconds)}</td>
+    </tr>`).join("");
+}
+
+function renderScan(scan) {
+  const body = $("scan-body");
+  if (!scan || scan.length === 0) {
+    body.innerHTML = `<tr><td colspan="8" class="muted">Warming up…</td></tr>`; return;
+  }
+  body.innerHTML = scan.map(s => {
+    const scorePct = s.score == null ? 0 : (s.score / 11 * 100);
+    const scoreTxt = s.score == null ? "—" : `${s.score}/11`;
+    const regime = s.regime || "—";
+    const tpsl = s.tp_pct ? `+${s.tp_pct.toFixed(1)}% / -${s.sl_pct.toFixed(1)}%` : "—";
+    const atr = s.atr_pct == null ? "—" : s.atr_pct.toFixed(3) + "%";
+    return `
+      <tr class="${s.open ? "open-row" : ""}">
+        <td><b>${s.pair}</b></td>
+        <td class="num">${fmtPrice(s.price)}</td>
+        <td><div class="scorecell"><div class="minibar"><span style="width:${scorePct}%"></span></div>${scoreTxt}</div></td>
+        <td><span class="rg ${regime}">${regime}</span></td>
+        <td class="num">${atr}</td>
+        <td><span class="pill ${s.action}">${s.action}</span></td>
+        <td class="num">${tpsl}</td>
+        <td>${s.open ? '<span class="rg trending">OPEN</span>' : ''}</td>
+      </tr>`;
+  }).join("");
+}
+
+function renderFeed(events) {
+  const feed = $("feed");
+  if (!events || events.length === 0) return;
+  feed.innerHTML = events.map(e => {
+    const t = new Date(e.time * 1000).toLocaleTimeString("en-US", {hour12:false});
+    return `<div class="row"><time>${t}</time><span>${e.text}</span></div>`;
+  }).join("");
+}
+
+function render(s) {
+  $("mode").textContent = s.mode;
+  $("mode").className = "badge mode-" + s.mode;
+  $("run-dot").className = "dot " + (s.running ? "on" : "off");
+  $("run-text").textContent = s.running ? "Running" : (s.stopped ? "Stopped" : "Idle");
+  $("btn-start").disabled = s.running;
+  $("btn-stop").disabled = !s.running;
+
+  $("profit").textContent = fmtUsd(s.total_profit);
+  $("profit").className = "v " + cls(s.total_profit);
+  $("balance").textContent = fmtUsd(s.balance);
+  $("open").textContent = `${s.open_count} / ${s.max_concurrent}`;
+  $("trades").textContent = `${s.trades} · ${(s.win_rate || 0).toFixed(0)}% (${s.wins}W/${s.losses}L)`;
+  $("remaining").textContent = fmtRemaining(s.remaining_seconds);
+
+  // Round-trip fee + break-even win rate (reference TP 1.5% / SL 0.7%)
+  const fee = s.fee_round_trip_pct;
+  if (fee != null) {
+    const be = (0.7 + fee) / (1.5 + 0.7) * 100;
+    $("fee").textContent = fee.toFixed(2) + "%";
+    $("fee").className = "v " + (fee <= 0.8 ? "pos" : fee >= 1.1 ? "neg" : "");
+    $("feenote").textContent =
+      `${(s.order_type || "taker")}${s.fee_rebate_pct ? " · CB1 −" + s.fee_rebate_pct + "%" : ""} · break-even ${be.toFixed(0)}%`;
+  }
+
+  $("scan-count").textContent = s.scan && s.scan.length
+    ? `${s.scan.filter(x => x.score != null).length}/${s.scan.length} scored` : "";
+
+  renderPositions(s.positions);
+  renderScan(s.scan);
+  renderFeed(s.events);
+
+  if (s.error) setMsg(s.error, "err");
+}
+
+function setMsg(text, kind) { const m = $("msg"); m.textContent = text || ""; m.className = "msg " + (kind || ""); }
+
+async function poll() {
+  try { render(await (await fetch("/api/state")).json()); }
+  catch (e) { setMsg("Backend unreachable", "err"); }
+}
+
+$("btn-start").onclick = async () => {
+  const mode = $("in-mode").value;
+  const body = {
+    simulate: mode === "simulate",
+    PAPER: mode === "live" ? "false" : "true",
+    SANDBOX: "false",
+    CAPITAL: $("in-capital").value,
+    PROFIT_TARGET: $("in-target").value,
+    SESSION_HOURS: $("in-hours").value,
+    MIN_SCORE: $("in-minscore").value,
+    MAX_CONCURRENT: $("in-concurrent").value,
+    MAX_HOLD_MINUTES: $("in-hold").value,
+    COOLDOWN_SECONDS: $("in-cooldown").value,
+    TRAIL_PCT: $("in-trail").value,
+    ORDER_TYPE: $("in-ordertype").value,
+    FEE_REBATE_PCT: $("in-cbone").value,
+  };
+  const SENS = {
+    normal:     { REGIME_VOLATILE_ATR: "0.8",  REGIME_TRENDING_ATR: "0.4",  REGIME_TRENDING_EMA: "0.15" },
+    active:     { REGIME_VOLATILE_ATR: "0.4",  REGIME_TRENDING_ATR: "0.2",  REGIME_TRENDING_EMA: "0.10" },
+    aggressive: { REGIME_VOLATILE_ATR: "0.25", REGIME_TRENDING_ATR: "0.12", REGIME_TRENDING_EMA: "0.06" },
+  };
+  Object.assign(body, SENS[$("in-sens").value] || SENS.normal);
+  const pairs = $("in-pairs").value.trim();
+  if (pairs) body.PAIRS = pairs;
+  setMsg("Starting…", "");
+  const j = await (await fetch("/api/start", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body),
+  })).json();
+  setMsg(j.ok ? "Started" : j.message, j.ok ? "ok" : "err");
+  poll();
+};
+
+$("btn-stop").onclick = async () => {
+  setMsg("Stopping…", "");
+  const j = await (await fetch("/api/stop", {method: "POST"})).json();
+  setMsg(j.ok ? "Stopping" : j.message, j.ok ? "ok" : "err");
+  poll();
+};
+
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

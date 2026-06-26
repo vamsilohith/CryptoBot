@@ -1,0 +1,28 @@
+# Secrets — never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Logs and runtime files
+*.log
+*_pid.txt
+srv_err.txt
+srv_out.txt
+
+# Third-party embedded repo (has its own .git — clone separately if needed)
+nfi_repo/
+
+# Claude Code editor memory
+.claude/
+
+# Historical price data (regenerate with fetch_history.py)
+data/
+solana_bot/data/
+
+# Reference PDFs / candle handbooks (not source code)
+Candles/

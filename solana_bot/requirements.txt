@@ -1,0 +1,6 @@
+solders>=0.21.0          # Solana keypair + VersionedTransaction signing (Rust-backed)
+requests>=2.31.0         # GeckoTerminal, Jupiter, Helius RPC HTTP calls
+python-dotenv>=1.0.0     # Load .env file
+colorama>=0.4.6          # Colored terminal output
+flask>=3.0.0             # Live web dashboard (dashboard_server.py)
+pytest>=8.2.0            # Test runner (dev)

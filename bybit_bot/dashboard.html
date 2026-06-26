@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillOye Trade Bot</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', monospace; font-size: 13px; }
+
+  /* ── header ── */
+  .header { background: #161b22; border-bottom: 1px solid #30363d; padding: 12px 20px;
+            display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .header h1 { font-size: 16px; color: #58a6ff; font-weight: 700; margin-right: 10px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 20px; flex: 1; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat label { font-size: 10px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat span  { font-size: 14px; font-weight: 600; }
+  .positive { color: #3fb950; }
+  .negative { color: #f85149; }
+  .neutral  { color: #c9d1d9; }
+
+  /* ── bot status badge ── */
+  .status-label { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .status-running    { background: #1a3a1a; color: #3fb950; }
+  .status-paused     { background: #3a2a00; color: #e3b341; }
+  .status-stopped    { background: #3a1a1a; color: #f85149; }
+  .status-restarting { background: #1a2a3a; color: #58a6ff; }
+  .status-starting   { background: #1a2a3a; color: #58a6ff; }
+
+  /* ── control buttons ── */
+  .ctrl-group { display: flex; gap: 6px; }
+  .ctrl-btn { padding: 5px 12px; border: none; border-radius: 6px; cursor: pointer;
+              font-size: 12px; font-weight: 600; transition: opacity 0.15s; }
+  .ctrl-btn:hover { opacity: 0.8; }
+  .ctrl-start   { background: #1a3a1a; color: #3fb950; border: 1px solid #3fb950; }
+  .ctrl-pause   { background: #3a2a00; color: #e3b341; border: 1px solid #e3b341; }
+  .ctrl-stop    { background: #3a1a1a; color: #f85149; border: 1px solid #f85149; }
+  .ctrl-restart { background: #1a2a3a; color: #58a6ff; border: 1px solid #58a6ff; }
+
+  /* ── main grid ── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
+  .card-full { grid-column: 1 / -1; }
+  .card-title { background: #21262d; padding: 8px 14px; font-size: 11px; font-weight: 700;
+                color: #8b949e; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #30363d; }
+
+  /* ── tables ── */
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 6px 10px; text-align: left; font-size: 10px; color: #8b949e;
+       text-transform: uppercase; border-bottom: 1px solid #21262d; background: #1c2128; }
+  td { padding: 7px 10px; border-bottom: 1px solid #21262d; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1c2128; }
+  .empty-row td { color: #8b949e; text-align: center; padding: 20px; }
+
+  /* ── watchlist panel ── */
+  .wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 12px; }
+  .wl-item { background: #21262d; border-radius: 6px; padding: 10px 12px; border: 1px solid #30363d; }
+  .wl-sym  { font-size: 13px; font-weight: 700; color: #58a6ff; }
+  .wl-price { font-size: 16px; font-weight: 700; margin: 4px 0; }
+  .wl-thr  { font-size: 10px; color: #8b949e; }
+  .wl-change { font-size: 11px; font-weight: 600; }
+
+  /* ── position buttons ── */
+  .pos-btn { padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;
+             font-weight: 600; border: none; margin: 0 2px; transition: opacity 0.15s; }
+  .pos-btn:hover { opacity: 0.75; }
+  .pos-stay  { background: #1a2a3a; color: #58a6ff; }
+  .pos-close { background: #3a1a1a; color: #f85149; }
+
+  /* ── log panel ── */
+  .log-box { font-family: monospace; font-size: 11px; padding: 10px 14px;
+             max-height: 200px; overflow-y: auto; line-height: 1.6; }
+  .log-box div { border-bottom: 1px solid #21262d; padding: 2px 0; }
+  .log-err  { color: #f85149; }
+  .log-warn { color: #e3b341; }
+  .log-info { color: #c9d1d9; }
+
+  /* ── discovery log ── */
+  .disc-log { padding: 10px 14px; font-size: 11px; max-height: 120px; overflow-y: auto; line-height: 1.7; }
+  .disc-log div { color: #8b949e; border-bottom: 1px solid #21262d; padding: 2px 0; }
+
+  /* ── pnl colours ── */
+  .pnl-pos { color: #3fb950; font-weight: 600; }
+  .pnl-neg { color: #f85149; font-weight: 600; }
+  .pnl-zero { color: #8b949e; }
+
+  /* ── reason tags ── */
+  .tag { padding: 1px 6px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+  .tag-tp    { background: #1a3a1a; color: #3fb950; }
+  .tag-sl    { background: #3a1a1a; color: #f85149; }
+  .tag-time  { background: #21262d; color: #8b949e; }
+  .tag-trail { background: #1a2a3a; color: #58a6ff; }
+  .tag-manual{ background: #3a2a00; color: #e3b341; }
+  .tag-long  { background: #1a3a1a; color: #3fb950; }
+  .tag-short { background: #3a1a1a; color: #f85149; }
+
+  .refresh-ts { font-size: 10px; color: #8b949e; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <h1>⚡ SkillOye Trade Bot</h1>
+  <div class="stats">
+    <div class="stat"><label>Mode</label><span id="hdr-mode">—</span></div>
+    <div class="stat"><label>Equity</label><span id="hdr-balance">—</span></div>
+    <div class="stat"><label>In Market</label><span id="hdr-deployed">—</span></div>
+    <div class="stat"><label>Unrealised P&L</label><span id="hdr-pnl">—</span></div>
+    <div class="stat"><label>P&L %</label><span id="hdr-pnlpct">—</span></div>
+    <div class="stat"><label>Open</label><span id="hdr-open">—</span></div>
+    <div class="stat"><label>Closed</label><span id="hdr-trades">—</span></div>
+    <div class="stat"><label>Uptime</label><span id="hdr-uptime">—</span></div>
+    <div class="stat"><label>Status</label><span id="hdr-status" class="status-label status-starting">starting</span></div>
+    <div class="stat"><label>Updated</label><span id="hdr-time" class="refresh-ts">—</span></div>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn ctrl-start"   onclick="botControl('start')">▶ Start</button>
+    <button class="ctrl-btn ctrl-pause"   onclick="botControl('pause')">⏸ Pause</button>
+    <button class="ctrl-btn ctrl-stop"    onclick="botControl('stop')">⏹ Stop</button>
+    <button class="ctrl-btn ctrl-restart" onclick="botControl('restart')">↺ Restart</button>
+  </div>
+</div>
+
+<!-- ── Main Grid ── -->
+<div class="grid">
+
+  <!-- Watchlist -->
+  <div class="card">
+    <div class="card-title">Active Watchlist</div>
+    <div class="wl-grid" id="watchlist-grid"><div style="color:#8b949e;padding:12px">Discovering...</div></div>
+  </div>
+
+  <!-- Discovery Log -->
+  <div class="card">
+    <div class="card-title">Discovery Log</div>
+    <div class="disc-log" id="disc-log"><div>Waiting for first scan...</div></div>
+  </div>
+
+  <!-- Open Positions -->
+  <div class="card card-full">
+    <div class="card-title">Open Positions</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th><th>Dir</th><th>Entry</th><th>Current</th>
+          <th>P&L $</th><th>P&L %</th><th>TP</th><th>SL</th><th>Size</th>
+          <th>Elapsed</th><th>Prob</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="pos-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Trade History -->
+  <div class="card card-full">
+    <div class="card-title">Trade History (last 50 closed)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th><th>Symbol</th><th>Dir</th><th>Entry</th>
+          <th>Exit</th><th>P&L $</th><th>P&L %</th><th>Reason</th><th>Duration</th>
+        </tr>
+      </thead>
+      <tbody id="trades-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Bot Log -->
+  <div class="card card-full">
+    <div class="card-title">Bot Log</div>
+    <div class="log-box" id="log-box"></div>
+  </div>
+
+</div>
+
+<script>
+let _state = {};
+
+// ── polling ──────────────────────────────────────────────────────────────────
+
+async function poll() {
+  try {
+    const [sRes, tRes, lRes] = await Promise.all([
+      fetch('/api/state'),
+      fetch('/api/trades'),
+      fetch('/api/log'),
+    ]);
+    _state    = await sRes.json();
+    const trades = await tRes.json();
+    const logs   = await lRes.json();
+    renderHeader(_state);
+    renderWatchlist(_state);
+    renderPositions(_state.positions || {});
+    renderTrades(trades);
+    renderLog(logs);
+    renderDiscovery(_state.discovery_log || []);
+  } catch(e) {
+    document.getElementById('hdr-time').textContent = 'Connection error';
+  }
+}
+
+setInterval(poll, 3000);
+poll();
+
+// ── render functions ──────────────────────────────────────────────────────────
+
+function renderHeader(s) {
+  const pnl    = s.pnl || 0;
+  const pnlPct = s.pnl_pct || 0;
+  const positions = s.positions || {};
+  const nOpen     = Object.keys(positions).length;
+  const deployed  = Object.values(positions).reduce((sum, p) => sum + (p.usdc_size || 0), 0);
+
+  setText('hdr-mode',     s.mode || '—');
+  setText('hdr-balance',  '$' + (s.balance || 0).toFixed(2));
+  setText('hdr-deployed', '$' + deployed.toFixed(2));
+  setText('hdr-open',     nOpen);
+  setText('hdr-trades',  s.trade_count || 0);
+  setText('hdr-uptime',  (s.elapsed_h || 0).toFixed(2) + 'h');
+  setText('hdr-time',    s.server_time || '—');
+
+  const pnlEl = document.getElementById('hdr-pnl');
+  pnlEl.textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(4);
+  pnlEl.className   = pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : 'neutral';
+
+  const pnlPctEl = document.getElementById('hdr-pnlpct');
+  pnlPctEl.textContent = (pnlPct >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+  pnlPctEl.className   = pnlPct > 0 ? 'positive' : pnlPct < 0 ? 'negative' : 'neutral';
+
+  const st = document.getElementById('hdr-status');
+  st.textContent = s.bot_status || 'unknown';
+  st.className   = 'status-label status-' + (s.bot_status || 'running');
+}
+
+function renderWatchlist(s) {
+  const wl     = s.watchlist || [];
+  const prices = s.prices || {};
+  const el     = document.getElementById('watchlist-grid');
+
+  if (!wl.length) {
+    el.innerHTML = '<div style="color:#8b949e;padding:12px">No active symbols yet</div>';
+    return;
+  }
+
+  el.innerHTML = wl.map(item => {
+    const price = prices[item.symbol] || 0;
+    return `<div class="wl-item">
+      <div class="wl-sym">${item.symbol.replace('USDT','')}<span style="color:#8b949e;font-size:10px">/USDT</span></div>
+      <div class="wl-price neutral">${price > 0 ? '$' + price.toFixed(6) : '—'}</div>
+      <div class="wl-thr">Threshold: ${item.threshold}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderPositions(positions) {
+  const tbody = document.getElementById('pos-body');
+  const keys  = Object.keys(positions);
+
+  if (!keys.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="11">No open positions</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = keys.map(key => {
+    const p       = positions[key];
+    const pnlCls  = p.pnl_pct > 0 ? 'pnl-pos' : p.pnl_pct < 0 ? 'pnl-neg' : 'pnl-zero';
+    const dirTag  = `<span class="tag tag-${p.direction}">${p.direction.toUpperCase()}</span>`;
+    const pnlUsd  = (p.pnl_usdc || 0);
+    const pnlSign = pnlUsd >= 0 ? '+$' : '-$';
+    return `<tr>
+      <td><strong>${p.symbol.replace('USDT','')}</strong></td>
+      <td>${dirTag}</td>
+      <td>$${p.entry_price.toFixed(6)}</td>
+      <td>$${p.current_price.toFixed(6)}</td>
+      <td class="${pnlCls}">${pnlSign}${Math.abs(pnlUsd).toFixed(4)}</td>
+      <td class="${pnlCls}">${p.pnl_pct >= 0 ? '+' : ''}${p.pnl_pct.toFixed(2)}%</td>
+      <td style="color:#3fb950">$${p.tp_price.toFixed(6)}</td>
+      <td style="color:#f85149">$${p.sl_price.toFixed(6)}</td>
+      <td>$${p.usdc_size.toFixed(2)}</td>
+      <td>${p.elapsed_min.toFixed(1)}m</td>
+      <td>${(p.prob * 100).toFixed(0)}%</td>
+      <td>
+        <button class="pos-btn pos-stay"  onclick="positionAction('${key}','stay')">Stay</button>
+        <button class="pos-btn pos-close" onclick="positionAction('${key}','close')">Close</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderTrades(trades) {
+  const tbody = document.getElementById('trades-body');
+  if (!trades.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No closed trades yet</td></tr>';
+    return;
+  }
+  tbody.innerHTML = trades.slice(0, 50).map(t => {
+    const pnlCls = t.pnl_pct >= 0 ? 'pnl-pos' : 'pnl-neg';
+    const reasonTag = reasonBadge(t.reason);
+    const dirTag    = `<span class="tag tag-${t.direction}">${(t.direction||'long').toUpperCase()}</span>`;
+    return `<tr>
+      <td class="refresh-ts">${t.ts}</td>
+      <td><strong>${(t.symbol||'').replace('USDT','')}</strong></td>
+      <td>${dirTag}</td>
+      <td>$${(t.entry||0).toFixed(6)}</td>
+      <td>$${(t.exit||0).toFixed(6)}</td>
+      <td class="${pnlCls}">${t.pnl_usdc >= 0 ? '+$' : '-$'}${Math.abs(t.pnl_usdc||0).toFixed(4)}</td>
+      <td class="${pnlCls}">${t.pnl_pct >= 0 ? '+' : ''}${(t.pnl_pct||0).toFixed(2)}%</td>
+      <td>${reasonTag}</td>
+      <td>${(t.duration||0).toFixed(1)}m</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLog(logs) {
+  const el = document.getElementById('log-box');
+  el.innerHTML = logs.slice(0, 100).map(line => {
+    const cls = line.includes('[ERROR]') ? 'log-err' :
+                line.includes('[WARNING]') ? 'log-warn' : 'log-info';
+    return `<div class="${cls}">${escHtml(line)}</div>`;
+  }).join('');
+}
+
+function renderDiscovery(discLog) {
+  const el = document.getElementById('disc-log');
+  const logs = document.getElementById('log-box');
+  // Extract discovery-related lines from the main log
+  const discLines = Array.from(document.querySelectorAll('#log-box div'))
+    .filter(d => d.textContent.includes('Discovery') || d.textContent.includes('AUC') ||
+                 d.textContent.includes('Downloading') || d.textContent.includes('Training'))
+    .slice(0, 10)
+    .map(d => `<div>${d.textContent}</div>`);
+  if (discLines.length) el.innerHTML = discLines.join('');
+}
+
+// ── helpers ───────────────────────────────────────────────────────────────────
+
+function reasonBadge(reason) {
+  const map = {TP:'tp', SL:'sl', TIME:'time', TRAIL:'trail', MANUAL:'manual', WEBHOOK:'manual'};
+  const cls = map[reason] || 'time';
+  return `<span class="tag tag-${cls}">${reason || '?'}</span>`;
+}
+
+function fmt(v) { return (v || 0).toFixed(4); }
+
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── bot control ───────────────────────────────────────────────────────────────
+
+async function botControl(action) {
+  if (action === 'stop' && !confirm('Stop the bot? All positions remain open.')) return;
+  if (action === 'restart' && !confirm('Restart the bot?')) return;
+  try {
+    await fetch(`/api/bot/${action}`, {method:'POST'});
+  } catch(e) { alert('Error: ' + e); }
+}
+
+async function positionAction(key, action) {
+  const label = key.replace('USDT','');
+  if (action === 'close' && !confirm(`Force close ${label}?`)) return;
+  if (action === 'stay'  && !confirm(`Extend time-stop for ${label}?`)) return;
+  try {
+    await fetch(`/api/position/${action}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({key}),
+    });
+  } catch(e) { alert('Error: ' + e); }
+}
+</script>
+</body>
+</html>

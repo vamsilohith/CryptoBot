@@ -1,0 +1,9 @@
+coinbase-advanced-py>=1.8.2    # Official Coinbase Python SDK (>=1.8.2 for Ed25519 keys)
+pandas==2.1.0                  # Data handling
+numpy==1.25.0                  # Math / indicators
+python-dotenv==1.0.0           # Load .env file
+websocket-client==1.6.4        # WebSocket connection
+colorama==0.4.6                # Colored terminal output
+requests==2.31.0               # HTTP requests
+flask>=3.0                     # Web dashboard backend
+pytest==8.2.0                  # Test runner (dev)

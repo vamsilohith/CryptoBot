@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Bot Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1117; color: #c9d1d9; font-family: 'Courier New', monospace; font-size: 13px; }
+
+  /* Header */
+  .header { background: #161b22; border-bottom: 1px solid #30363d; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .header h1 { font-size: 18px; color: #58a6ff; letter-spacing: 2px; }
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+  .badge-live { background: #388bfd22; border: 1px solid #388bfd; color: #58a6ff; }
+  .badge-paper { background: #e3b34122; border: 1px solid #e3b341; color: #e3b341; }
+  .stat { display: flex; flex-direction: column; }
+  .stat label { font-size: 10px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
+  .stat span { font-size: 15px; font-weight: bold; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; display: inline-block; margin-right: 6px; animation: pulse 2s infinite; }
+  .status-dot.offline { background: #f85149; animation: none; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .last-update { font-size: 11px; color: #8b949e; margin-left: auto; }
+
+  /* Main grid */
+  .grid-top { display: grid; grid-template-columns: 220px 1fr; gap: 1px; background: #30363d; border-top: 1px solid #30363d; }
+  .panel { background: #0d1117; padding: 16px; }
+  .panel-title { font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; border-bottom: 1px solid #21262d; padding-bottom: 6px; }
+
+  /* Price table */
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #21262d; }
+  .price-row:last-child { border-bottom: none; }
+  .sym { color: #58a6ff; font-weight: bold; width: 50px; }
+  .price-val { font-size: 14px; font-weight: bold; transition: color 0.6s; }
+  .up   { color: #3fb950; }
+  .down { color: #f85149; }
+  .neutral { color: #c9d1d9; }
+  .bars { font-size: 10px; color: #8b949e; }
+
+  /* Positions table */
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 10px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; text-align: left; padding: 4px 8px; border-bottom: 1px solid #21262d; }
+  td { padding: 6px 8px; border-bottom: 1px solid #21262d; }
+  tr:last-child td { border-bottom: none; }
+  .pos-sym { color: #58a6ff; font-weight: bold; }
+  .regime { font-size: 10px; padding: 1px 6px; border-radius: 8px; }
+  .regime-volatile  { background: #f8514920; color: #f85149; border: 1px solid #f8514940; }
+  .regime-trending  { background: #3fb95020; color: #3fb950; border: 1px solid #3fb95040; }
+  .regime-ranging   { background: #8b949e20; color: #8b949e; border: 1px solid #8b949e40; }
+  .regime-drift     { background: #a371f720; color: #a371f7; border: 1px solid #a371f740; }
+  .empty-msg { color: #8b949e; font-size: 12px; text-align: center; padding: 20px; }
+  /* Direction sub-headers inside positions panel */
+  .dir-header { font-size: 10px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px;
+                padding: 6px 0 4px 0; margin-top: 8px; border-bottom: 1px solid #21262d; }
+  .dir-long  { color: #3fb950; }
+  .dir-short { color: #f85149; }
+  .badge-long  { background: #3fb95022; color: #3fb950; border: 1px solid #3fb95060; padding: 1px 6px; border-radius: 8px; font-size: 10px; }
+  .badge-short { background: #f8514922; color: #f85149; border: 1px solid #f8514960; padding: 1px 6px; border-radius: 8px; font-size: 10px; }
+  .drift-tag { font-size: 9px; color: #a371f7; background: #a371f718; border: 1px solid #a371f740;
+               padding: 0px 4px; border-radius: 4px; margin-left: 4px; }
+
+  /* Trade history */
+  .section { background: #0d1117; padding: 16px; border-top: 1px solid #30363d; }
+  .trade-open  { color: #58a6ff; }
+  .trade-close { color: #c9d1d9; }
+  .pnl-pos { color: #3fb950; font-weight: bold; }
+  .pnl-neg { color: #f85149; font-weight: bold; }
+  .reason { font-size: 10px; padding: 1px 5px; border-radius: 4px; }
+  .reason-TP    { background: #3fb95020; color: #3fb950; }
+  .reason-SL    { background: #f8514920; color: #f85149; }
+  .reason-TRAIL { background: #d2a63420; color: #d2a634; }
+  .reason-TIME  { background: #8b949e20; color: #8b949e; }
+
+  /* Log */
+  .log-box { background: #010409; border: 1px solid #21262d; border-radius: 6px; height: 220px; overflow-y: auto; padding: 10px; font-size: 11px; line-height: 1.7; }
+  .log-info  { color: #8b949e; }
+  .log-warn  { color: #e3b341; }
+  .log-error { color: #f85149; font-weight: bold; }
+  .log-open  { color: #58a6ff; }
+  .log-close { color: #3fb950; }
+  .log-snap  { color: #8b949e; }
+
+  /* Misc */
+  .pnl-header { font-size: 15px; font-weight: bold; }
+  .score-bar { display: inline-block; height: 4px; border-radius: 2px; background: #388bfd; vertical-align: middle; margin-left: 4px; }
+
+  /* Bot control buttons */
+  .ctrl-group { display: flex; gap: 6px; align-items: center; }
+  .ctrl-btn { padding: 5px 12px; border: 1px solid; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.15s; background: transparent; }
+  .ctrl-btn:hover { opacity: 0.75; }
+  .ctrl-start   { border-color: #3fb950; color: #3fb950; }
+  .ctrl-stop    { border-color: #f85149; color: #f85149; }
+  .ctrl-pause   { border-color: #e3b341; color: #e3b341; }
+  .ctrl-restart { border-color: #58a6ff; color: #58a6ff; }
+  .status-label { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+  .status-running    { background: #3fb95022; color: #3fb950; border: 1px solid #3fb95060; }
+  .status-paused     { background: #e3b34122; color: #e3b341; border: 1px solid #e3b34160; }
+  .status-stopped    { background: #f8514922; color: #f85149; border: 1px solid #f8514960; }
+  .status-restarting { background: #58a6ff22; color: #58a6ff; border: 1px solid #58a6ff60; }
+
+  /* Position action buttons */
+  .pos-btn { padding: 2px 9px; border-radius: 5px; border: 1px solid; font-size: 10px; font-weight: bold; cursor: pointer; background: transparent; transition: opacity 0.15s; }
+  .pos-btn:hover { opacity: 0.7; }
+  .btn-stay  { border-color: #e3b341; color: #e3b341; }
+  .btn-close { border-color: #f85149; color: #f85149; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>&#9698; SOLANA BOT</h1>
+  <span id="mode-badge" class="badge badge-paper">PAPER</span>
+  <div class="stat">
+    <label>Balance</label>
+    <span id="hdr-balance">—</span>
+  </div>
+  <div class="stat">
+    <label>Session P&amp;L</label>
+    <span id="hdr-pnl" class="pnl-header">—</span>
+  </div>
+  <div class="stat">
+    <label>Trades</label>
+    <span id="hdr-trades">0</span>
+  </div>
+  <div class="stat">
+    <label>Open ▲ Long</label>
+    <span id="hdr-open-long" style="color:#3fb950">0</span>
+  </div>
+  <div class="stat">
+    <label>Open ▼ Short</label>
+    <span id="hdr-open-short" style="color:#f85149">0</span>
+  </div>
+  <div class="stat">
+    <label>Drift Balance</label>
+    <span id="hdr-drift-bal" style="color:#a371f7">—</span>
+  </div>
+  <div class="stat">
+    <label>Elapsed</label>
+    <span id="hdr-elapsed">—</span>
+  </div>
+  <div class="stat">
+    <label>Bot Status</label>
+    <span id="hdr-bot-status" class="status-label status-running">running</span>
+  </div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn ctrl-start"   onclick="botControl('start')">▶ Start</button>
+    <button class="ctrl-btn ctrl-pause"   onclick="botControl('pause')">⏸ Pause</button>
+    <button class="ctrl-btn ctrl-stop"    onclick="botControl('stop')">⏹ Stop</button>
+    <button class="ctrl-btn ctrl-restart" onclick="botControl('restart')">↺ Restart</button>
+  </div>
+  <div class="last-update">
+    <span class="status-dot" id="status-dot"></span>
+    <span id="last-update">connecting…</span>
+  </div>
+</div>
+
+<div class="grid-top">
+  <!-- Live Prices -->
+  <div class="panel">
+    <div class="panel-title">Live Prices</div>
+    <div id="prices-container">
+      <div class="empty-msg">Waiting for data…</div>
+    </div>
+  </div>
+
+  <!-- Open Positions -->
+  <div class="panel">
+    <div class="panel-title">Open Positions</div>
+    <div id="positions-container">
+      <div class="empty-msg">No open positions</div>
+    </div>
+  </div>
+</div>
+
+<!-- Trade History -->
+<div class="section">
+  <div class="panel-title">Trade History</div>
+  <div id="trades-container">
+    <div class="empty-msg">No trades yet</div>
+  </div>
+</div>
+
+<!-- Activity Log -->
+<div class="section">
+  <div class="panel-title">Activity Log</div>
+  <div class="log-box" id="log-box">
+    <span class="log-info">Connecting to bot…</span>
+  </div>
+</div>
+
+<script>
+const prevPrices = {};
+let connected = false;
+
+function fmt(n, d=6) {
+  if (n == null) return '—';
+  const abs = Math.abs(n);
+  if (abs < 0.0001) return n.toFixed(8);
+  if (abs < 0.01)   return n.toFixed(6);
+  return n.toFixed(d > 4 ? 4 : d);
+}
+function fmtUsdc(n) { return n == null ? '—' : '$' + n.toFixed(2); }
+function fmtPct(n)  { return n == null ? '—' : (n >= 0 ? '+' : '') + n.toFixed(2) + '%'; }
+
+async function fetchState() {
+  try {
+    const [sRes, tRes, lRes] = await Promise.all([
+      fetch('/api/state'), fetch('/api/trades'), fetch('/api/log')
+    ]);
+    const state  = await sRes.json();
+    const trades = await tRes.json();
+    const logs   = await lRes.json();
+
+    connected = true;
+    document.getElementById('status-dot').className = 'status-dot';
+    document.getElementById('last-update').textContent = 'Updated ' + state.server_time;
+
+    renderHeader(state);
+    renderPrices(state.prices || {});
+    renderPositions(state.positions || {}, state.prices || {});
+    renderTrades(trades || []);
+    renderLog(logs || []);
+  } catch(e) {
+    connected = false;
+    document.getElementById('status-dot').className = 'status-dot offline';
+    document.getElementById('last-update').textContent = 'Bot offline';
+  }
+}
+
+function renderHeader(s) {
+  const badge = document.getElementById('mode-badge');
+  badge.textContent = s.mode || 'PAPER';
+  badge.className = 'badge ' + (s.mode === 'LIVE' ? 'badge-live' : 'badge-paper');
+
+  document.getElementById('hdr-balance').textContent = fmtUsdc(s.balance);
+  document.getElementById('hdr-trades').textContent  = s.trade_count || 0;
+  document.getElementById('hdr-elapsed').textContent = (s.elapsed_h || 0).toFixed(1) + 'h';
+
+  const positions = s.positions || {};
+  const nLong  = Object.values(positions).filter(p => p.direction !== 'short').length;
+  const nShort = Object.values(positions).filter(p => p.direction === 'short').length;
+  document.getElementById('hdr-open-long').textContent  = nLong;
+  document.getElementById('hdr-open-short').textContent = nShort;
+
+  const driftBal = s.drift_balance;
+  document.getElementById('hdr-drift-bal').textContent =
+    (driftBal != null && driftBal > 0) ? fmtUsdc(driftBal) : '—';
+
+  const pnl = s.pnl || 0;
+  const el  = document.getElementById('hdr-pnl');
+  el.textContent = (pnl >= 0 ? '+' : '') + fmtUsdc(pnl);
+  el.style.color = pnl > 0 ? '#3fb950' : pnl < 0 ? '#f85149' : '#c9d1d9';
+
+  const status = s.bot_status || 'running';
+  const statusEl = document.getElementById('hdr-bot-status');
+  statusEl.textContent = status;
+  statusEl.className = 'status-label status-' + status;
+}
+
+function renderPrices(prices) {
+  const syms = Object.keys(prices).sort();
+  const container = document.getElementById('prices-container');
+  if (!syms.length) return;
+
+  container.innerHTML = syms.map(sym => {
+    const price = prices[sym];
+    const prev  = prevPrices[sym];
+    let cls = 'neutral';
+    if (prev != null && price !== prev) cls = price > prev ? 'up' : 'down';
+    return `<div class="price-row">
+      <span class="sym">${sym}</span>
+      <span class="price-val ${cls}">${fmt(price)}</span>
+    </div>`;
+  }).join('');
+
+  // Update prev after render
+  Object.assign(prevPrices, prices);
+}
+
+function renderPositions(positions, prices) {
+  const container = document.getElementById('positions-container');
+  const keys = Object.keys(positions);
+  if (!keys.length) {
+    container.innerHTML = '<div class="empty-msg">No open positions</div>';
+    return;
+  }
+
+  const longKeys  = keys.filter(k => positions[k].direction !== 'short');
+  const shortKeys = keys.filter(k => positions[k].direction === 'short');
+
+  function posRow(key, isShort) {
+    const p   = positions[key];
+    const sym = p.symbol || key;
+    const cur = prices[sym] || p.current_price || p.entry_price;
+    const pnlPct  = p.pnl_pct != null ? p.pnl_pct
+                  : isShort ? (p.entry_price - cur) / p.entry_price * 100
+                             : (cur - p.entry_price) / p.entry_price * 100;
+    const pnlCls   = pnlPct >= 0 ? 'pnl-pos' : 'pnl-neg';
+    const regKey   = isShort ? 'drift' : (p.regime || 'ranging');
+    const regimeCls = 'regime regime-' + regKey;
+    const trail    = p.trail_active ? (isShort ? ' &#9650;' : ' &#9660;') : '';
+    const score    = p.score || 0;
+    const dirBadge = isShort
+      ? `<span class="badge-short">▼ SHORT</span><span class="drift-tag">DRIFT</span>`
+      : `<span class="badge-long">▲ LONG</span>`;
+
+    const escapedKey = key.replace(/'/g, "\\'");
+    return `<tr>
+      <td class="pos-sym">${sym} ${dirBadge}</td>
+      <td>${fmt(p.entry_price)}</td>
+      <td>${fmt(cur)}</td>
+      <td class="${pnlCls}">${fmtPct(pnlPct)}</td>
+      <td style="color:${isShort?'#f85149':'#3fb950'}">${fmt(p.tp_price)}</td>
+      <td style="color:${isShort?'#3fb950':'#f85149'}">${fmt(p.sl_price)}</td>
+      <td>${p.elapsed_min || 0}m</td>
+      <td><span class="${regimeCls}">${isShort ? 'drift-perp' : (p.regime || '—')}</span></td>
+      <td>${score}<span class="score-bar" style="width:${Math.min(score,60)}px"></span>${trail}</td>
+      <td>
+        <button class="pos-btn btn-stay"  onclick="positionAction('${escapedKey}','stay')"  title="Extend time stop">Stay</button>
+        <button class="pos-btn btn-close" onclick="positionAction('${escapedKey}','close')" title="Force sell now">Close</button>
+      </td>
+    </tr>`;
+  }
+
+  const tableHdr = `<tr><th>Symbol</th><th>Entry</th><th>Current</th><th>P&L%</th><th>TP</th><th>SL</th><th>Age</th><th>Venue</th><th>Score</th><th>Action</th></tr>`;
+
+  let html = '';
+  if (longKeys.length) {
+    html += `<div class="dir-header dir-long">▲ Long Positions (Jupiter Spot)</div>
+      <table>${tableHdr}${longKeys.map(k => posRow(k, false)).join('')}</table>`;
+  }
+  if (shortKeys.length) {
+    html += `<div class="dir-header dir-short" style="margin-top:${longKeys.length?'12px':'0'}">▼ Short Positions (Drift Perp)</div>
+      <table>${tableHdr}${shortKeys.map(k => posRow(k, true)).join('')}</table>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function renderTrades(trades) {
+  const container = document.getElementById('trades-container');
+  if (!trades.length) {
+    container.innerHTML = '<div class="empty-msg">No trades yet</div>';
+    return;
+  }
+
+  const rows = trades.slice(0, 50).map(t => {
+    const isShort = t.direction === 'short';
+    const dirTag  = isShort
+      ? `<span class="badge-short" style="font-size:9px">▼ SHORT</span>`
+      : `<span class="badge-long"  style="font-size:9px">▲ LONG</span>`;
+    const pnlCls = (t.pnl_usdc || 0) >= 0 ? 'pnl-pos' : 'pnl-neg';
+    const pnlSign = (t.pnl_usdc || 0) >= 0 ? '+' : '';
+    return `<tr>
+      <td style="color:#8b949e">${t.ts}</td>
+      <td class="trade-close">${t.symbol} ${dirTag}</td>
+      <td>${fmt(t.entry)}</td>
+      <td>${fmt(t.exit)}</td>
+      <td class="${pnlCls}">${fmtPct(t.pnl_pct)}</td>
+      <td class="${pnlCls}">${pnlSign}${(t.pnl_usdc||0).toFixed(4)}</td>
+      <td><span class="reason reason-${t.reason}">${t.reason}</span></td>
+      <td>${t.duration||0}m</td>
+    </tr>`;
+  }).join('');
+
+  container.innerHTML = `<table>
+    <tr><th>Time</th><th>Symbol</th><th>Entry</th><th>Exit</th><th>P&L%</th><th>P&L $</th><th>Reason</th><th>Duration</th></tr>
+    ${rows}
+  </table>`;
+}
+
+function renderLog(lines) {
+  const box = document.getElementById('log-box');
+  const wasAtBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 20;
+
+  box.innerHTML = [...lines].reverse().map(line => {
+    let cls = 'log-info';
+    if (line.includes('[WARN'))  cls = 'log-warn';
+    if (line.includes('[ERROR')) cls = 'log-error';
+    if (line.includes('OPEN '))  cls = 'log-open';
+    if (line.includes('CLOSE ')) cls = 'log-close';
+    if (line.includes('SNAP '))  cls = 'log-snap';
+    const safe = line.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    return `<div class="${cls}">${safe}</div>`;
+  }).join('');
+
+  if (wasAtBottom) box.scrollTop = box.scrollHeight;
+}
+
+async function botControl(action) {
+  try {
+    const res = await fetch(`/api/bot/${action}`, { method: 'POST' });
+    const data = await res.json();
+    const statusEl = document.getElementById('hdr-bot-status');
+    if (data.status) {
+      statusEl.textContent = data.status;
+      statusEl.className = 'status-label status-' + data.status;
+    }
+  } catch(e) { console.error('botControl error', e); }
+}
+
+async function positionAction(key, action) {
+  const label = action === 'stay' ? 'extend time stop' : 'force close';
+  if (!confirm(`${label} position "${key}"?`)) return;
+  try {
+    const res  = await fetch(`/api/position/${action}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ key })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      if (action === 'close') {
+        // Optimistically remove the row while bot processes the close
+        const rows = document.querySelectorAll('#positions-container td.pos-sym');
+        rows.forEach(td => { if (td.textContent.includes(key.replace(':SHORT',''))) td.closest('tr').style.opacity = '0.3'; });
+      }
+    }
+  } catch(e) { console.error('positionAction error', e); }
+}
+
+// Poll every 5 seconds
+fetchState();
+setInterval(fetchState, 5000);
+</script>
+</body>
+</html>
