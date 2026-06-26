@@ -1,0 +1,2 @@
+# CryptoBot
+Crypto Trading Bot
