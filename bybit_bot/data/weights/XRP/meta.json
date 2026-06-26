@@ -1,0 +1,47 @@
+{
+  "symbol": "XRP",
+  "feat_version": 11,
+  "feat_names": [
+    "rsi",
+    "macd_line",
+    "histogram",
+    "bb_pos",
+    "stoch",
+    "body_ratio",
+    "ema_spread",
+    "rsi_roc",
+    "htf_spread",
+    "mom3",
+    "bb_breakout",
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "arima_res",
+    "upper_wick",
+    "lower_wick",
+    "body_pos",
+    "engulfing",
+    "hammer_star",
+    "vol_ratio",
+    "marubozu",
+    "c_pattern",
+    "inside_bar"
+  ],
+  "n_feat": 24,
+  "label_config": {
+    "tp_pct": 1.0,
+    "sl_pct": 0.5,
+    "horizon": 20
+  },
+  "trained_at": 1782446840.3293054,
+  "metrics": {
+    "auc": 0.5,
+    "brier": 0.06666666666666653,
+    "base_wr": 0.06666666666666667,
+    "auc_short": 0.5,
+    "brier_short": 0.005379752811249366,
+    "base_wr_short": 0.0,
+    "train_n": 419,
+    "test_n": 180
+  }
+}

@@ -1,0 +1,1892 @@
+19:08:46 [INFO] drift.main: Drift Bot starting (paper=True)
+19:08:49 [INFO] bybit.dashboard: Dashboard at http://localhost:8080
+19:08:49 [INFO] drift.main: Starting balance: $1000.00 USDC
+19:08:49 [INFO] drift.main: === Discovery cycle starting ===
+19:08:49 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+19:08:49 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+19:08:49 [INFO] drift.main: New symbol: BTC — downloading history...
+19:08:49 [INFO] drift.history: BTC: cached 10100 bars (7.0 days), skipping download
+ * Serving Flask app 'dashboard_server'
+ * Debug mode: off
+19:08:49 [INFO] drift.main: BTC: training ML model on 10100 bars...
+  BTC: LONG  AUC=0.5613 base_wr=10.4%  |  SHORT AUC=0.5843 base_wr=10.2%  n=7070
+19:09:01 [INFO] drift.feed: Feed: subscribed BTC (300 bars pre-loaded)
+19:09:01 [INFO] drift.main: New symbol: ETH — downloading history...
+19:09:01 [INFO] drift.history: ETH: cached 10100 bars (7.0 days), skipping download
+19:09:01 [INFO] drift.main: ETH: training ML model on 10100 bars...
+  ETH: LONG  AUC=0.4939 base_wr=9.1%  |  SHORT AUC=0.5341 base_wr=9.1%  n=7070
+19:09:11 [INFO] drift.feed: Feed: subscribed ETH (300 bars pre-loaded)
+19:09:11 [INFO] drift.main: New symbol: XRP — downloading history...
+19:09:11 [INFO] drift.history: XRP: cached 10100 bars (7.0 days), skipping download
+19:09:11 [INFO] drift.main: XRP: training ML model on 10100 bars...
+  XRP: LONG  AUC=0.5174 base_wr=9.2%  |  SHORT AUC=0.5145 base_wr=10.3%  n=7070
+19:09:22 [INFO] drift.feed: Feed: subscribed XRP (300 bars pre-loaded)
+19:09:22 [INFO] drift.main: New symbol: DOGE — downloading history...
+19:09:22 [INFO] drift.history: DOGE: cached 10100 bars (7.0 days), skipping download
+19:09:22 [INFO] drift.main: DOGE: training ML model on 10100 bars...
+  DOGE: LONG  AUC=0.6759 base_wr=3.4%  |  SHORT AUC=0.5478 base_wr=4.2%  n=7070
+19:09:30 [INFO] drift.feed: Feed: subscribed DOGE (300 bars pre-loaded)
+19:09:30 [INFO] drift.main: New symbol: SOL — downloading history...
+19:09:30 [INFO] drift.history: SOL: cached 10100 bars (7.0 days), skipping download
+19:09:31 [INFO] drift.main: SOL: training ML model on 10100 bars...
+  SOL: LONG  AUC=0.5213 base_wr=19.3%  |  SHORT AUC=0.5353 base_wr=18.5%  n=7070
+19:09:41 [INFO] drift.feed: Feed: subscribed SOL (300 bars pre-loaded)
+19:09:41 [INFO] drift.main: Active watchlist: ['ETH', 'XRP', 'DOGE', 'BTC', 'SOL']
+19:09:41 [INFO] drift.feed: Feed: bar loop (30s) + tick loop (1s) started
+19:09:41 [INFO] drift.main: Live feed started — entering trading loop
+19:09:45 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $200.00 @ 1724.560000  (balance $1000.00 -> $800.00)
+19:09:45 [INFO] drift.main: OPEN  SHORT ETH | prob=0.151 entry=1724.560000 TP=1712.488080 SL=1730.595960 size=$200.00
+19:09:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.000% price=1724.560000 entry=1724.560000
+19:09:52 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $160.00 @ 0.082302  (balance $800.00 -> $640.00)
+19:09:52 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.125 entry=0.082302 TP=0.081644 SL=0.082631 size=$160.00
+19:09:55 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=23.5 < 45 (oversold)
+19:09:55 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $128.00 @ 63868.900000  (balance $640.00 -> $512.00)
+19:09:55 [INFO] drift.main: OPEN  LONG BTC | prob=0.108 entry=63868.900000 TP=64315.982300 SL=63645.358850 size=$128.00
+19:09:58 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $102.40 @ 71.820000  (balance $512.00 -> $409.60)
+19:09:58 [INFO] drift.main: OPEN  LONG SOL | prob=0.235 entry=71.820000 TP=72.250920 SL=71.604540 size=$102.40
+19:14:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=+0.086% price=1723.070000 entry=1724.560000
+19:14:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=+0.099% price=0.082221 entry=0.082302
+19:14:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=-0.012% price=63861.100000 entry=63868.900000
+19:14:45 [INFO] drift.main: HOLD  SOL LONG | elapsed=5m pnl=-0.125% price=71.730000 entry=71.820000
+19:19:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=+0.128% price=1722.350000 entry=1724.560000
+19:19:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=10m pnl=+0.112% price=0.082210 entry=0.082302
+19:19:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=-0.046% price=63839.800000 entry=63868.900000
+19:19:45 [INFO] drift.main: HOLD  SOL LONG | elapsed=10m pnl=-0.195% price=71.680000 entry=71.820000
+19:24:23 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=71.820000 exit=71.600000  PnL=-0.4366 USDC (-0.31%)  bal=$511.56
+19:24:23 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.4366 entry=71.820000 exit=71.600000
+19:24:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=+0.282% price=1719.700000 entry=1724.560000
+19:24:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=15m pnl=+0.323% price=0.082036 entry=0.082302
+19:24:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=15m pnl=-0.134% price=63783.200000 entry=63868.900000
+19:26:36 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $102.31 @ 71.520000  (balance $511.56 -> $409.25)
+19:26:36 [INFO] drift.main: OPEN  SHORT SOL | prob=0.349 entry=71.520000 TP=71.090880 SL=71.734560 size=$102.31
+19:29:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=20m pnl=+0.286% price=1719.620000 entry=1724.560000
+19:29:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=20m pnl=+0.385% price=0.081985 entry=0.082302
+19:29:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=20m pnl=-0.124% price=63789.500000 entry=63868.900000
+19:29:45 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.140% price=71.420000 entry=71.520000
+19:34:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=25m pnl=-0.023% price=1724.960000 entry=1724.560000
+19:34:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=25m pnl=+0.090% price=0.082228 entry=0.082302
+19:34:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=25m pnl=+0.091% price=63926.800000 entry=63868.900000
+19:34:45 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.126% price=71.610000 entry=71.520000
+19:39:45 [INFO] drift.main: HOLD  ETH SHORT | elapsed=30m pnl=-0.061% price=1725.620000 entry=1724.560000
+19:39:45 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=30m pnl=+0.152% price=0.082177 entry=0.082302
+19:39:45 [INFO] drift.main: HOLD  BTC LONG | elapsed=30m pnl=+0.077% price=63917.800000 entry=63868.900000
+19:39:45 [INFO] drift.main: HOLD  SOL SHORT | elapsed=13m pnl=+0.000% price=71.520000 entry=71.520000
+19:44:30 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.520000 exit=71.740000  PnL=-0.4375 USDC (-0.31%)  bal=$511.13
+19:44:30 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.4375 entry=71.520000 exit=71.740000
+19:44:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=35m pnl=-0.158% price=1727.290000 entry=1724.560000
+19:44:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=35m pnl=-0.012% price=0.082312 entry=0.082302
+19:44:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=35m pnl=+0.262% price=64036.100000 entry=63868.900000
+19:46:43 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $102.23 @ 71.710000  (balance $511.13 -> $408.90)
+19:46:43 [INFO] drift.main: OPEN  SHORT SOL | prob=0.258 entry=71.710000 TP=71.279740 SL=71.925130 size=$102.23
+19:49:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=40m pnl=-0.129% price=1726.790000 entry=1724.560000
+19:49:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=40m pnl=-0.065% price=0.082355 entry=0.082302
+19:49:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=40m pnl=+0.220% price=64009.600000 entry=63868.900000
+19:49:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.028% price=71.690000 entry=71.710000
+19:54:45 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1724.560000 exit=1727.100000  PnL=-0.5346 USDC (-0.15%)  bal=$608.37
+19:54:45 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.5346 entry=1724.560000 exit=1727.100000
+19:54:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=45m pnl=-0.204% price=0.082470 entry=0.082302
+19:54:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=45m pnl=+0.275% price=64044.700000 entry=63868.900000
+19:54:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.126% price=71.800000 entry=71.710000
+19:54:52 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.082302 exit=0.082470  PnL=-0.5188 USDC (-0.20%)  bal=$767.85
+19:54:52 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.5188 entry=0.082302 exit=0.082470
+19:56:28 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $153.57 @ 0.082428  (balance $767.85 -> $614.28)
+19:56:28 [INFO] drift.main: OPEN  LONG DOGE | prob=0.077 entry=0.082428 TP=0.083088 SL=0.082099 size=$153.57
+19:59:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=50m pnl=+0.291% price=64054.500000 entry=63868.900000
+19:59:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=13m pnl=-0.084% price=71.770000 entry=71.710000
+19:59:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=+0.031% price=0.082453 entry=0.082428
+20:01:39 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.710000 exit=71.940000  PnL=-0.4505 USDC (-0.32%)  bal=$716.05
+20:01:39 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.4505 entry=71.710000 exit=71.940000
+20:02:57 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63868.900000 exit=64118.900000  PnL=+0.3474 USDC (+0.39%)  bal=$844.40
+20:02:57 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.3474 entry=63868.900000 exit=64118.900000
+20:03:33 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $168.88 @ 71.820000  (balance $844.40 -> $675.52)
+20:03:33 [INFO] drift.main: OPEN  SHORT SOL | prob=0.222 entry=71.820000 TP=71.389080 SL=72.035460 size=$168.88
+20:04:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=8m pnl=+0.163% price=0.082563 entry=0.082428
+20:04:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.070% price=71.870000 entry=71.820000
+20:05:37 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=35.9 < 45 (oversold)
+20:05:37 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $135.10 @ 64128.700000  (balance $675.52 -> $540.42)
+20:05:37 [INFO] drift.main: OPEN  LONG BTC | prob=0.137 entry=64128.700000 TP=64577.600900 SL=63904.249550 size=$135.10
+20:09:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=13m pnl=+0.154% price=0.082555 entry=0.082428
+20:09:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=-0.042% price=71.850000 entry=71.820000
+20:09:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=4m pnl=+0.060% price=64167.200000 entry=64128.700000
+20:14:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=18m pnl=+0.215% price=0.082606 entry=0.082428
+20:14:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=+0.070% price=71.770000 entry=71.820000
+20:14:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=9m pnl=+0.050% price=64160.800000 entry=64128.700000
+20:19:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=23m pnl=+0.009% price=0.082435 entry=0.082428
+20:19:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=16m pnl=+0.042% price=71.790000 entry=71.820000
+20:19:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=14m pnl=-0.009% price=64122.700000 entry=64128.700000
+20:24:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=28m pnl=+0.129% price=0.082534 entry=0.082428
+20:24:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=21m pnl=-0.028% price=71.840000 entry=71.820000
+20:24:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=19m pnl=-0.015% price=64118.900000 entry=64128.700000
+20:29:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=33m pnl=+0.006% price=0.082433 entry=0.082428
+20:29:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=26m pnl=+0.056% price=71.780000 entry=71.820000
+20:29:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=24m pnl=-0.007% price=64124.100000 entry=64128.700000
+20:34:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=38m pnl=-0.003% price=0.082425 entry=0.082428
+20:34:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=31m pnl=+0.042% price=71.790000 entry=71.820000
+20:34:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=29m pnl=-0.045% price=64099.700000 entry=64128.700000
+20:36:30 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $108.08 @ 1727.410000  (balance $540.42 -> $432.33)
+20:36:30 [INFO] drift.main: OPEN  SHORT ETH | prob=0.118 entry=1727.410000 TP=1715.318130 SL=1733.455935 size=$108.08
+20:37:14 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.820000 exit=71.620000  PnL=+0.2676 USDC (+0.28%)  bal=$601.48
+20:37:14 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2676 entry=71.820000 exit=71.620000
+20:37:33 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.082428 exit=0.082070  PnL=-0.8511 USDC (-0.43%)  bal=$754.20
+20:37:33 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.8511 entry=0.082428 exit=0.082070
+20:39:30 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $150.84 @ 0.082083  (balance $754.20 -> $603.36)
+20:39:30 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.154 entry=0.082083 TP=0.081427 SL=0.082412 size=$150.84
+20:39:36 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $120.67 @ 71.620000  (balance $603.36 -> $482.69)
+20:39:36 [INFO] drift.main: OPEN  SHORT SOL | prob=0.242 entry=71.620000 TP=71.190280 SL=71.834860 size=$120.67
+20:39:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=34m pnl=-0.225% price=63984.700000 entry=64128.700000
+20:39:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=+0.020% price=1727.060000 entry=1727.410000
+20:39:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=0m pnl=-0.053% price=0.082127 entry=0.082083
+20:39:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=71.620000 entry=71.620000
+20:44:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=39m pnl=-0.195% price=64003.800000 entry=64128.700000
+20:44:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=+0.028% price=1726.930000 entry=1727.410000
+20:44:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=-0.088% price=0.082156 entry=0.082083
+20:44:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=-0.042% price=71.650000 entry=71.620000
+20:46:53 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=64128.700000 exit=63899.300000  PnL=-0.6454 USDC (-0.36%)  bal=$617.15
+20:46:53 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6454 entry=64128.700000 exit=63899.300000
+20:49:35 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=32.0 < 45 (oversold)
+20:49:35 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $123.43 @ 63861.600000  (balance $617.15 -> $493.72)
+20:49:35 [INFO] drift.main: OPEN  LONG BTC | prob=0.117 entry=63861.600000 TP=64308.631200 SL=63638.084400 size=$123.43
+20:49:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=13m pnl=+0.317% price=1721.940000 entry=1727.410000
+20:49:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=10m pnl=+0.309% price=0.081830 entry=0.082083
+20:49:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.321% price=71.390000 entry=71.620000
+20:49:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.000% price=63861.700000 entry=63861.600000
+20:50:15 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.082083 exit=0.081409  PnL=+1.0590 USDC (+0.82%)  bal=$645.62
+20:50:15 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$1.0590 entry=0.082083 exit=0.081409
+20:50:38 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.620000 exit=71.300000  PnL=+0.3944 USDC (+0.45%)  bal=$766.68
+20:50:38 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.3944 entry=71.620000 exit=71.300000
+20:52:00 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1727.410000 exit=1722.710000  PnL=+0.1644 USDC (+0.27%)  bal=$874.93
+20:52:00 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1644 entry=1727.410000 exit=1722.710000
+20:52:23 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $174.99 @ 0.081634  (balance $874.93 -> $699.94)
+20:52:23 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.221 entry=0.081634 TP=0.080981 SL=0.081960 size=$174.99
+20:52:29 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.99 @ 71.430000  (balance $699.94 -> $559.95)
+20:52:29 [INFO] drift.main: OPEN  SHORT SOL | prob=0.257 entry=71.430000 TP=71.001420 SL=71.644290 size=$139.99
+20:54:26 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $111.99 @ 1725.260000  (balance $559.95 -> $447.96)
+20:54:26 [INFO] drift.main: OPEN  SHORT ETH | prob=0.117 entry=1725.260000 TP=1713.183180 SL=1731.298410 size=$111.99
+20:54:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=+0.228% price=64007.400000 entry=63861.600000
+20:54:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=-0.106% price=0.081721 entry=0.081634
+20:54:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.196% price=71.570000 entry=71.430000
+20:54:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=-0.097% price=1726.930000 entry=1725.260000
+20:58:01 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.430000 exit=71.670000  PnL=-0.6383 USDC (-0.34%)  bal=$587.31
+20:58:01 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6383 entry=71.430000 exit=71.670000
+20:59:37 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $117.46 @ 71.670000  (balance $587.31 -> $469.85)
+20:59:37 [INFO] drift.main: OPEN  SHORT SOL | prob=0.237 entry=71.670000 TP=71.239980 SL=71.885010 size=$117.46
+20:59:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=+0.359% price=64090.800000 entry=63861.600000
+20:59:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.273% price=0.081857 entry=0.081634
+20:59:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=-0.225% price=1729.150000 entry=1725.260000
+20:59:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=71.670000 entry=71.670000
+21:01:46 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63861.600000 exit=64065.700000  PnL=+0.2464 USDC (+0.32%)  bal=$593.53
+21:01:46 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.2464 entry=63861.600000 exit=64065.700000
+21:04:35 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=36.8 < 45 (oversold)
+21:04:35 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $118.71 @ 64071.100000  (balance $593.53 -> $474.82)
+21:04:35 [INFO] drift.main: OPEN  LONG BTC | prob=0.117 entry=64071.100000 TP=64519.597700 SL=63846.851150 size=$118.71
+21:04:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=-0.260% price=0.081846 entry=0.081634
+21:04:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=-0.162% price=1728.050000 entry=1725.260000
+21:04:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.042% price=71.640000 entry=71.670000
+21:04:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.000% price=64071.100000 entry=64071.100000
+21:09:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=-0.252% price=0.081839 entry=0.081634
+21:09:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=-0.089% price=1726.790000 entry=1725.260000
+21:09:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.153% price=71.560000 entry=71.670000
+21:09:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=-0.064% price=64030.000000 entry=64071.100000
+21:14:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=-0.167% price=0.081770 entry=0.081634
+21:14:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=20m pnl=-0.112% price=1727.190000 entry=1725.260000
+21:14:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=-0.014% price=71.680000 entry=71.670000
+21:14:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=-0.012% price=64063.700000 entry=64071.100000
+21:19:46 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=27m pnl=-0.351% price=0.081921 entry=0.081634
+21:19:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=25m pnl=-0.191% price=1728.550000 entry=1725.260000
+21:19:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=-0.153% price=71.780000 entry=71.670000
+21:19:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=15m pnl=+0.052% price=64104.500000 entry=64071.100000
+21:21:26 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.081634 exit=0.081991  PnL=-0.9761 USDC (-0.44%)  bal=$648.83
+21:21:26 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.9761 entry=0.081634 exit=0.081991
+21:23:13 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.670000 exit=71.890000  PnL=-0.5015 USDC (-0.31%)  bal=$765.79
+21:23:13 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5015 entry=71.670000 exit=71.890000
+21:23:13 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $153.16 @ 0.082011  (balance $765.79 -> $612.63)
+21:23:13 [INFO] drift.main: OPEN  LONG DOGE | prob=0.070 entry=0.082011 TP=0.082667 SL=0.081682 size=$153.16
+21:24:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=30m pnl=-0.203% price=1728.760000 entry=1725.260000
+21:24:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=20m pnl=+0.031% price=64091.200000 entry=64071.100000
+21:24:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=2m pnl=-0.047% price=0.081972 entry=0.082011
+21:25:29 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $122.53 @ 71.820000  (balance $612.63 -> $490.11)
+21:25:29 [INFO] drift.main: OPEN  SHORT SOL | prob=0.225 entry=71.820000 TP=71.389080 SL=72.035460 size=$122.53
+21:29:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=35m pnl=-0.247% price=1729.530000 entry=1725.260000
+21:29:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=25m pnl=+0.071% price=64116.300000 entry=64071.100000
+21:29:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=7m pnl=-0.001% price=0.082010 entry=0.082011
+21:29:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.070% price=71.870000 entry=71.820000
+21:34:46 [INFO] drift.main: HOLD  ETH SHORT | elapsed=40m pnl=-0.263% price=1729.800000 entry=1725.260000
+21:34:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=30m pnl=+0.099% price=64134.700000 entry=64071.100000
+21:34:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=12m pnl=-0.009% price=0.082003 entry=0.082011
+21:34:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.111% price=71.900000 entry=71.820000
+21:39:26 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1725.260000 exit=1729.320000  PnL=-0.3979 USDC (-0.24%)  bal=$601.70
+21:39:26 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.3979 entry=1725.260000 exit=1729.320000
+21:39:46 [INFO] drift.main: HOLD  BTC LONG | elapsed=35m pnl=+0.071% price=64116.800000 entry=64071.100000
+21:39:46 [INFO] drift.main: HOLD  DOGE LONG | elapsed=17m pnl=-0.059% price=0.081962 entry=0.082011
+21:39:46 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=-0.042% price=71.850000 entry=71.820000
+21:44:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=40m pnl=+0.123% price=64150.000000 entry=64071.100000
+21:44:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=22m pnl=+0.099% price=0.082092 entry=0.082011
+21:44:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=-0.111% price=71.900000 entry=71.820000
+21:49:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=45m pnl=+0.045% price=64100.100000 entry=64071.100000
+21:49:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=27m pnl=+0.073% price=0.082071 entry=0.082011
+21:49:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=-0.028% price=71.840000 entry=71.820000
+21:54:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=50m pnl=+0.140% price=64160.800000 entry=64071.100000
+21:54:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=32m pnl=+0.158% price=0.082140 entry=0.082011
+21:54:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=29m pnl=-0.125% price=71.910000 entry=71.820000
+21:59:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=55m pnl=+0.092% price=64130.200000 entry=64071.100000
+21:59:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=37m pnl=+0.318% price=0.082272 entry=0.082011
+21:59:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=34m pnl=-0.139% price=71.920000 entry=71.820000
+22:00:10 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.082011 exit=0.082201  PnL=+0.1725 USDC (+0.23%)  bal=$755.03
+22:00:10 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1725 entry=0.082011 exit=0.082201
+22:01:44 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $151.01 @ 0.082201  (balance $755.03 -> $604.02)
+22:01:44 [INFO] drift.main: OPEN  LONG DOGE | prob=0.074 entry=0.082201 TP=0.082859 SL=0.081872 size=$151.01
+22:02:22 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $120.80 @ 1728.370000  (balance $604.02 -> $483.22)
+22:02:22 [INFO] drift.main: OPEN  SHORT ETH | prob=0.110 entry=1728.370000 TP=1716.271410 SL=1734.419295 size=$120.80
+22:04:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=60m pnl=-0.178% price=63957.100000 entry=64071.100000
+22:04:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=39m pnl=+0.181% price=71.690000 entry=71.820000
+22:04:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=-0.299% price=0.081956 entry=0.082201
+22:04:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=+0.106% price=1726.530000 entry=1728.370000
+22:05:26 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.082201 exit=0.081860  PnL=-0.8082 USDC (-0.42%)  bal=$633.42
+22:05:26 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.8082 entry=0.082201 exit=0.081860
+22:07:39 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $126.68 @ 0.081860  (balance $633.42 -> $506.73)
+22:07:39 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.094 entry=0.081860 TP=0.081205 SL=0.082187 size=$126.68
+22:09:41 [INFO] drift.main: === Discovery cycle starting ===
+22:09:41 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+22:09:41 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+22:09:41 [INFO] drift.main: Active watchlist: ['ETH', 'XRP', 'DOGE', 'BTC', 'SOL']
+22:09:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=65m pnl=-0.249% price=63911.700000 entry=64071.100000
+22:09:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=44m pnl=+0.209% price=71.670000 entry=71.820000
+22:09:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=7m pnl=+0.209% price=1724.760000 entry=1728.370000
+22:09:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=+0.000% price=0.081860 entry=0.081860
+22:14:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=70m pnl=-0.215% price=63933.100000 entry=64071.100000
+22:14:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=49m pnl=+0.153% price=71.710000 entry=71.820000
+22:14:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=12m pnl=+0.121% price=1726.280000 entry=1728.370000
+22:14:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.011% price=0.081869 entry=0.081860
+22:18:16 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.820000 exit=71.850000  PnL=-0.1982 USDC (-0.04%)  bal=$629.06
+22:18:16 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.1982 entry=71.820000 exit=71.850000
+22:19:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=75m pnl=-0.127% price=63989.700000 entry=64071.100000
+22:19:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=17m pnl=+0.041% price=1727.670000 entry=1728.370000
+22:19:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=-0.227% price=0.082046 entry=0.081860
+22:20:20 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $125.81 @ 71.750000  (balance $629.06 -> $503.25)
+22:20:20 [INFO] drift.main: OPEN  SHORT SOL | prob=0.245 entry=71.750000 TP=71.319500 SL=71.965250 size=$125.81
+22:24:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=80m pnl=-0.173% price=63960.100000 entry=64071.100000
+22:24:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=22m pnl=+0.144% price=1725.880000 entry=1728.370000
+22:24:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=+0.027% price=0.081838 entry=0.081860
+22:24:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.028% price=71.730000 entry=71.750000
+22:29:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=85m pnl=-0.087% price=64015.200000 entry=64071.100000
+22:29:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=27m pnl=+0.024% price=1727.950000 entry=1728.370000
+22:29:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=-0.202% price=0.082026 entry=0.081860
+22:29:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.139% price=71.850000 entry=71.750000
+22:34:35 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=64071.100000 exit=63991.100000  PnL=-0.2907 USDC (-0.12%)  bal=$621.67
+22:34:35 [INFO] drift.main: CLOSE BTC | reason=TIME pnl=$-0.2907 entry=64071.100000 exit=63991.100000
+22:34:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=32m pnl=+0.129% price=1726.140000 entry=1728.370000
+22:34:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=27m pnl=-0.045% price=0.081897 entry=0.081860
+22:34:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=-0.014% price=71.760000 entry=71.750000
+22:36:38 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=32.0 < 45 (oversold)
+22:36:38 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $124.33 @ 63935.200000  (balance $621.67 -> $497.33)
+22:36:38 [INFO] drift.main: OPEN  LONG BTC | prob=0.137 entry=63935.200000 TP=64382.746400 SL=63711.426800 size=$124.33
+22:39:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=37m pnl=+0.190% price=1725.090000 entry=1728.370000
+22:39:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=32m pnl=-0.075% price=0.081921 entry=0.081860
+22:39:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=+0.070% price=71.700000 entry=71.750000
+22:39:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=-0.042% price=63908.600000 entry=63935.200000
+22:44:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=42m pnl=+0.185% price=1725.180000 entry=1728.370000
+22:44:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=37m pnl=-0.112% price=0.081951 entry=0.081860
+22:44:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=-0.028% price=71.770000 entry=71.750000
+22:44:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=-0.037% price=63911.600000 entry=63935.200000
+22:49:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=47m pnl=+0.097% price=1726.690000 entry=1728.370000
+22:49:47 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=42m pnl=-0.245% price=0.082060 entry=0.081860
+22:49:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=29m pnl=-0.139% price=71.850000 entry=71.750000
+22:49:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=+0.015% price=63944.900000 entry=63935.200000
+22:52:39 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.081860 exit=0.082107  PnL=-0.5346 USDC (-0.30%)  bal=$623.48
+22:52:39 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.5346 entry=0.081860 exit=0.082107
+22:54:21 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $124.70 @ 0.082099  (balance $623.48 -> $498.78)
+22:54:21 [INFO] drift.main: OPEN  LONG DOGE | prob=0.091 entry=0.082099 TP=0.082755 SL=0.081770 size=$124.70
+22:54:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=52m pnl=+0.109% price=1726.490000 entry=1728.370000
+22:54:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=34m pnl=-0.111% price=71.830000 entry=71.750000
+22:54:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=18m pnl=+0.056% price=63971.000000 entry=63935.200000
+22:54:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=+0.000% price=0.082099 entry=0.082099
+22:59:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=57m pnl=+0.038% price=1727.710000 entry=1728.370000
+22:59:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=39m pnl=-0.209% price=71.900000 entry=71.750000
+22:59:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=23m pnl=+0.084% price=63989.000000 entry=63935.200000
+22:59:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=+0.018% price=0.082113 entry=0.082099
+23:00:59 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1728.370000 exit=1728.680000  PnL=-0.1666 USDC (-0.02%)  bal=$619.42
+23:00:59 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.1666 entry=1728.370000 exit=1728.680000
+23:04:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=44m pnl=-0.139% price=71.850000 entry=71.750000
+23:04:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=28m pnl=+0.086% price=63990.100000 entry=63935.200000
+23:04:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=+0.057% price=0.082145 entry=0.082099
+23:05:20 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.750000 exit=71.860000  PnL=-0.3439 USDC (-0.15%)  bal=$744.89
+23:05:20 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.3439 entry=71.750000 exit=71.860000
+23:07:45 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $148.98 @ 71.840000  (balance $744.89 -> $595.91)
+23:07:45 [INFO] drift.main: OPEN  SHORT SOL | prob=0.250 entry=71.840000 TP=71.408960 SL=72.055520 size=$148.98
+23:09:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=33m pnl=+0.091% price=63993.500000 entry=63935.200000
+23:09:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=15m pnl=-0.072% price=0.082040 entry=0.082099
+23:09:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.042% price=71.870000 entry=71.840000
+23:14:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=38m pnl=+0.069% price=63979.400000 entry=63935.200000
+23:14:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=20m pnl=-0.203% price=0.081932 entry=0.082099
+23:14:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.014% price=71.830000 entry=71.840000
+23:18:36 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $119.18 @ 1725.530000  (balance $595.91 -> $476.73)
+23:18:36 [INFO] drift.main: OPEN  SHORT ETH | prob=0.134 entry=1725.530000 TP=1713.451290 SL=1731.569355 size=$119.18
+23:19:47 [INFO] drift.main: HOLD  BTC LONG | elapsed=43m pnl=-0.054% price=63900.700000 entry=63935.200000
+23:19:47 [INFO] drift.main: HOLD  DOGE LONG | elapsed=25m pnl=-0.191% price=0.081942 entry=0.082099
+23:19:47 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=+0.237% price=71.670000 entry=71.840000
+23:19:47 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=+0.001% price=1725.520000 entry=1725.530000
+23:24:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=48m pnl=-0.118% price=63860.000000 entry=63935.200000
+23:24:48 [INFO] drift.main: HOLD  DOGE LONG | elapsed=30m pnl=-0.043% price=0.082064 entry=0.082099
+23:24:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=+0.111% price=71.760000 entry=71.840000
+23:24:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=+0.031% price=1725.000000 entry=1725.530000
+23:29:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=53m pnl=-0.059% price=63897.400000 entry=63935.200000
+23:29:48 [INFO] drift.main: HOLD  DOGE LONG | elapsed=35m pnl=+0.014% price=0.082110 entry=0.082099
+23:29:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=22m pnl=+0.000% price=71.840000 entry=71.840000
+23:29:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=11m pnl=-0.009% price=1725.680000 entry=1725.530000
+23:34:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=58m pnl=-0.156% price=63835.400000 entry=63935.200000
+23:34:48 [INFO] drift.main: HOLD  DOGE LONG | elapsed=40m pnl=-0.207% price=0.081929 entry=0.082099
+23:34:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=27m pnl=+0.000% price=71.840000 entry=71.840000
+23:34:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=16m pnl=+0.178% price=1722.460000 entry=1725.530000
+23:39:22 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.082099 exit=0.081891  PnL=-0.4646 USDC (-0.25%)  bal=$600.96
+23:39:22 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.4646 entry=0.082099 exit=0.081891
+23:39:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=63m pnl=-0.252% price=63774.300000 entry=63935.200000
+23:39:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=32m pnl=+0.139% price=71.740000 entry=71.840000
+23:39:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=21m pnl=+0.232% price=1721.520000 entry=1725.530000
+23:41:44 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $120.19 @ 0.081826  (balance $600.96 -> $480.77)
+23:41:44 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.094 entry=0.081826 TP=0.081172 SL=0.082154 size=$120.19
+23:44:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=68m pnl=-0.300% price=63743.400000 entry=63935.200000
+23:44:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=37m pnl=+0.153% price=71.730000 entry=71.840000
+23:44:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=26m pnl=+0.263% price=1721.000000 entry=1725.530000
+23:44:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=3m pnl=+0.020% price=0.081810 entry=0.081826
+23:47:26 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.840000 exit=71.680000  PnL=+0.1530 USDC (+0.22%)  bal=$629.90
+23:47:26 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1530 entry=71.840000 exit=71.680000
+23:49:43 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $125.98 @ 71.620000  (balance $629.90 -> $503.92)
+23:49:43 [INFO] drift.main: OPEN  SHORT SOL | prob=0.277 entry=71.620000 TP=71.190280 SL=71.834860 size=$125.98
+23:49:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=73m pnl=-0.286% price=63752.100000 entry=63935.200000
+23:49:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=31m pnl=+0.288% price=1720.560000 entry=1725.530000
+23:49:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=8m pnl=+0.099% price=0.081745 entry=0.081826
+23:49:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=71.620000 entry=71.620000
+23:50:48 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63935.200000 exit=63668.400000  PnL=-0.6680 USDC (-0.42%)  bal=$627.59
+23:50:48 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6680 entry=63935.200000 exit=63668.400000
+23:52:02 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1725.530000 exit=1719.420000  PnL=+0.2790 USDC (+0.35%)  bal=$747.05
+23:52:02 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.2790 entry=1725.530000 exit=1719.420000
+23:52:32 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=39.4 < 45 (oversold)
+23:52:32 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $149.41 @ 63662.900000  (balance $747.05 -> $597.64)
+23:52:32 [INFO] drift.main: OPEN  LONG BTC | prob=0.114 entry=63662.900000 TP=64108.540300 SL=63440.079850 size=$149.41
+23:52:52 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.081826 exit=0.081641  PnL=+0.1285 USDC (+0.23%)  bal=$717.96
+23:52:52 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1285 entry=0.081826 exit=0.081641
+23:54:31 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $143.59 @ 1717.760000  (balance $717.96 -> $574.37)
+23:54:31 [INFO] drift.main: OPEN  SHORT ETH | prob=0.149 entry=1717.760000 TP=1705.735680 SL=1723.772160 size=$143.59
+23:54:37 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $114.87 @ 0.081626  (balance $574.37 -> $459.49)
+23:54:37 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.132 entry=0.081626 TP=0.080973 SL=0.081953 size=$114.87
+23:54:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.307% price=71.400000 entry=71.620000
+23:54:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=-0.072% price=63617.000000 entry=63662.900000
+23:54:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.000% price=1717.760000 entry=1717.760000
+23:54:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=0m pnl=+0.000% price=0.081626 entry=0.081626
+23:57:21 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.620000 exit=71.380000  PnL=+0.2710 USDC (+0.34%)  bal=$585.75
+23:57:21 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2710 entry=71.620000 exit=71.380000
+23:59:42 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $117.15 @ 71.470000  (balance $585.75 -> $468.60)
+23:59:42 [INFO] drift.main: OPEN  SHORT SOL | prob=0.296 entry=71.470000 TP=71.041180 SL=71.684410 size=$117.15
+23:59:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=-0.080% price=63611.800000 entry=63662.900000
+23:59:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=-0.040% price=1718.450000 entry=1717.760000
+23:59:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=+0.007% price=0.081620 entry=0.081626
+23:59:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=71.470000 entry=71.470000
+00:04:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=-0.091% price=63604.700000 entry=63662.900000
+00:04:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=-0.059% price=1718.770000 entry=1717.760000
+00:04:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=10m pnl=-0.005% price=0.081630 entry=0.081626
+00:04:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.000% price=71.470000 entry=71.470000
+00:09:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=-0.091% price=63605.000000 entry=63662.900000
+00:09:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=-0.021% price=1718.120000 entry=1717.760000
+00:09:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=15m pnl=+0.029% price=0.081602 entry=0.081626
+00:09:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.098% price=71.400000 entry=71.470000
+00:14:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=-0.185% price=63544.900000 entry=63662.900000
+00:14:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=20m pnl=+0.022% price=1717.380000 entry=1717.760000
+00:14:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=20m pnl=-0.066% price=0.081680 entry=0.081626
+00:14:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=+0.126% price=71.380000 entry=71.470000
+00:19:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=-0.266% price=63493.600000 entry=63662.900000
+00:19:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=25m pnl=+0.202% price=1714.290000 entry=1717.760000
+00:19:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=25m pnl=+0.137% price=0.081514 entry=0.081626
+00:19:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=+0.252% price=71.290000 entry=71.470000
+00:23:09 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63662.900000 exit=63424.200000  PnL=-0.7395 USDC (-0.37%)  bal=$617.27
+00:23:09 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.7395 entry=63662.900000 exit=63424.200000
+00:24:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=30m pnl=+0.464% price=1709.790000 entry=1717.760000
+00:24:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=30m pnl=-0.040% price=0.081659 entry=0.081626
+00:24:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=25m pnl=+0.434% price=71.160000 entry=71.470000
+00:25:34 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=30.8 < 45 (oversold)
+00:25:34 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $123.45 @ 63362.200000  (balance $617.27 -> $493.81)
+00:25:34 [INFO] drift.main: OPEN  LONG BTC | prob=0.128 entry=63362.200000 TP=63805.735400 SL=63140.432300 size=$123.45
+00:27:40 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.081626 exit=0.081431  PnL=+0.1364 USDC (+0.24%)  bal=$608.82
+00:27:40 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1364 entry=0.081626 exit=0.081431
+00:27:50 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1717.760000 exit=1710.850000  PnL=+0.4053 USDC (+0.40%)  bal=$752.82
+00:27:50 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.4053 entry=1717.760000 exit=1710.850000
+00:27:58 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.470000 exit=71.040000  PnL=+0.5642 USDC (+0.60%)  bal=$870.53
+00:27:58 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.5642 entry=71.470000 exit=71.040000
+00:29:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=4m pnl=+0.044% price=63389.900000 entry=63362.200000
+00:30:26 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $174.11 @ 1711.430000  (balance $870.53 -> $696.43)
+00:30:26 [INFO] drift.main: OPEN  SHORT ETH | prob=0.143 entry=1711.430000 TP=1699.449990 SL=1717.420005 size=$174.11
+00:30:32 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $139.29 @ 0.081426  (balance $696.43 -> $557.14)
+00:30:32 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.090 entry=0.081426 TP=0.080775 SL=0.081752 size=$139.29
+00:30:38 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $111.43 @ 71.060000  (balance $557.14 -> $445.71)
+00:30:38 [INFO] drift.main: OPEN  SHORT SOL | prob=0.276 entry=71.060000 TP=70.633640 SL=71.273180 size=$111.43
+00:34:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=9m pnl=+0.077% price=63411.100000 entry=63362.200000
+00:34:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=-0.053% price=1712.330000 entry=1711.430000
+00:34:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=4m pnl=-0.032% price=0.081453 entry=0.081426
+00:34:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.056% price=71.020000 entry=71.060000
+00:39:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=14m pnl=-0.042% price=63335.400000 entry=63362.200000
+00:39:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.104% price=1709.650000 entry=1711.430000
+00:39:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=9m pnl=+0.155% price=0.081300 entry=0.081426
+00:39:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=+0.155% price=70.950000 entry=71.060000
+00:44:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=19m pnl=+0.031% price=63381.700000 entry=63362.200000
+00:44:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=-0.044% price=1712.190000 entry=1711.430000
+00:44:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=14m pnl=-0.006% price=0.081432 entry=0.081426
+00:44:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=-0.056% price=71.100000 entry=71.060000
+00:49:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=24m pnl=-0.059% price=63324.800000 entry=63362.200000
+00:49:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=19m pnl=-0.014% price=1711.670000 entry=1711.430000
+00:49:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=19m pnl=-0.029% price=0.081450 entry=0.081426
+00:49:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=+0.070% price=71.010000 entry=71.060000
+00:54:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=29m pnl=-0.083% price=63309.900000 entry=63362.200000
+00:54:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=24m pnl=+0.041% price=1710.720000 entry=1711.430000
+00:54:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=24m pnl=-0.142% price=0.081542 entry=0.081426
+00:54:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=+0.239% price=70.890000 entry=71.060000
+00:59:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=34m pnl=-0.079% price=63312.100000 entry=63362.200000
+00:59:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=29m pnl=+0.004% price=1711.360000 entry=1711.430000
+00:59:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=29m pnl=-0.200% price=0.081589 entry=0.081426
+00:59:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=29m pnl=+0.197% price=70.920000 entry=71.060000
+01:01:57 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=71.060000 exit=70.850000  PnL=+0.1956 USDC (+0.30%)  bal=$557.34
+01:01:57 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1956 entry=71.060000 exit=70.850000
+01:04:44 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $111.47 @ 70.840000  (balance $557.34 -> $445.87)
+01:04:44 [INFO] drift.main: OPEN  SHORT SOL | prob=0.300 entry=70.840000 TP=70.414960 SL=71.052520 size=$111.47
+01:04:48 [INFO] drift.main: HOLD  BTC LONG | elapsed=39m pnl=-0.135% price=63276.800000 entry=63362.200000
+01:04:48 [INFO] drift.main: HOLD  ETH SHORT | elapsed=34m pnl=+0.031% price=1710.900000 entry=1711.430000
+01:04:48 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=34m pnl=-0.070% price=0.081484 entry=0.081426
+01:04:48 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=70.840000 entry=70.840000
+01:08:34 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63362.200000 exit=63079.500000  PnL=-0.6989 USDC (-0.45%)  bal=$568.62
+01:08:34 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6989 entry=63362.200000 exit=63079.500000
+01:08:55 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.081426 exit=0.080634  PnL=+1.1878 USDC (+0.97%)  bal=$709.10
+01:08:55 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$1.1878 entry=0.081426 exit=0.080634
+01:09:02 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.840000 exit=70.620000  PnL=+0.2124 USDC (+0.31%)  bal=$820.78
+01:09:02 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2124 entry=70.840000 exit=70.620000
+01:09:04 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1711.430000 exit=1703.270000  PnL=+0.6212 USDC (+0.48%)  bal=$995.50
+01:09:04 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.6212 entry=1711.430000 exit=1703.270000
+01:09:41 [INFO] drift.main: === Discovery cycle starting ===
+01:09:41 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+01:09:41 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+01:09:41 [INFO] drift.main: Active watchlist: ['ETH', 'XRP', 'DOGE', 'BTC', 'SOL']
+01:10:26 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=20.7 < 45 (oversold)
+01:10:26 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $199.10 @ 63104.700000  (balance $995.50 -> $796.40)
+01:10:26 [INFO] drift.main: OPEN  LONG BTC | prob=0.125 entry=63104.700000 TP=63546.432900 SL=62883.833550 size=$199.10
+01:10:26 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.000% price=63104.700000 entry=63104.700000
+01:11:05 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $159.28 @ 0.080788  (balance $796.40 -> $637.12)
+01:11:05 [INFO] drift.main: OPEN  LONG DOGE | prob=0.061 entry=0.080788 TP=0.081435 SL=0.080465 size=$159.28
+01:11:12 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $127.42 @ 70.840000  (balance $637.12 -> $509.70)
+01:11:12 [INFO] drift.main: OPEN  SHORT SOL | prob=0.247 entry=70.840000 TP=70.414960 SL=71.052520 size=$127.42
+01:11:43 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $101.94 @ 1706.120000  (balance $509.70 -> $407.76)
+01:11:43 [INFO] drift.main: OPEN  SHORT ETH | prob=0.179 entry=1706.120000 TP=1694.177160 SL=1712.091420 size=$101.94
+01:15:26 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=+0.048% price=63135.100000 entry=63104.700000
+01:15:26 [INFO] drift.main: HOLD  DOGE LONG | elapsed=4m pnl=-0.078% price=0.080725 entry=0.080788
+01:15:26 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.184% price=70.710000 entry=70.840000
+01:15:26 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.025% price=1705.690000 entry=1706.120000
+01:19:40 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.840000 exit=70.340000  PnL=+0.7465 USDC (+0.71%)  bal=$535.93
+01:19:40 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.7465 entry=70.840000 exit=70.340000
+01:19:43 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1706.120000 exit=1701.840000  PnL=+0.1334 USDC (+0.25%)  bal=$638.00
+01:19:43 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1334 entry=1706.120000 exit=1701.840000
+01:20:21 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.080788 exit=0.080237  PnL=-1.2779 USDC (-0.68%)  bal=$796.01
+01:20:21 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-1.2779 entry=0.080788 exit=0.080237
+01:20:24 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=63104.700000 exit=62878.400000  PnL=-0.9529 USDC (-0.36%)  bal=$994.15
+01:20:24 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.9529 entry=63104.700000 exit=62878.400000
+01:21:16 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $198.83 @ 69.880000  (balance $994.15 -> $795.32)
+01:21:16 [INFO] drift.main: OPEN  LONG SOL | prob=0.217 entry=69.880000 TP=70.299280 SL=69.670360 size=$198.83
+01:21:16 [INFO] drift.main: HOLD  SOL LONG | elapsed=0m pnl=+0.000% price=69.880000 entry=69.880000
+01:21:47 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $159.06 @ 1684.360000  (balance $795.32 -> $636.26)
+01:21:47 [INFO] drift.main: OPEN  SHORT ETH | prob=0.324 entry=1684.360000 TP=1672.569480 SL=1690.255260 size=$159.06
+01:22:36 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $127.25 @ 0.079864  (balance $636.26 -> $509.01)
+01:22:36 [INFO] drift.main: OPEN  LONG DOGE | prob=0.109 entry=0.079864 TP=0.080503 SL=0.079544 size=$127.25
+01:22:39 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=12.3 < 45 (oversold)
+01:22:39 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $101.80 @ 62548.400000  (balance $509.01 -> $407.21)
+01:22:39 [INFO] drift.main: OPEN  LONG BTC | prob=0.157 entry=62548.400000 TP=62986.238800 SL=62329.480600 size=$101.80
+01:23:07 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=69.880000 exit=69.640000  PnL=-0.9215 USDC (-0.34%)  bal=$605.11
+01:23:07 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.9215 entry=69.880000 exit=69.640000
+01:25:34 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $121.02 @ 69.810000  (balance $605.11 -> $484.09)
+01:25:34 [INFO] drift.main: OPEN  SHORT SOL | prob=0.292 entry=69.810000 TP=69.391140 SL=70.019430 size=$121.02
+01:26:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.081% price=1683.000000 entry=1684.360000
+01:26:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=4m pnl=+0.210% price=0.080031 entry=0.079864
+01:26:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=4m pnl=+0.031% price=62567.800000 entry=62548.400000
+01:26:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.143% price=69.910000 entry=69.810000
+01:31:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.119% price=1682.360000 entry=1684.360000
+01:31:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=9m pnl=+0.080% price=0.079927 entry=0.079864
+01:31:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=9m pnl=+0.128% price=62628.300000 entry=62548.400000
+01:31:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.043% price=69.780000 entry=69.810000
+01:33:09 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.810000 exit=70.050000  PnL=-0.5613 USDC (-0.34%)  bal=$604.55
+01:33:09 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5613 entry=69.810000 exit=70.050000
+01:35:38 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $120.91 @ 70.100000  (balance $604.55 -> $483.64)
+01:35:38 [INFO] drift.main: OPEN  SHORT SOL | prob=0.287 entry=70.100000 TP=69.679400 SL=70.310300 size=$120.91
+01:36:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=-0.153% price=1686.930000 entry=1684.360000
+01:36:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=14m pnl=+0.485% price=0.080252 entry=0.079864
+01:36:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=14m pnl=+0.438% price=62822.200000 entry=62548.400000
+01:36:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.043% price=70.070000 entry=70.100000
+01:36:31 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62548.400000 exit=62798.100000  PnL=+0.2842 USDC (+0.40%)  bal=$585.73
+01:36:31 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.2842 entry=62548.400000 exit=62798.100000
+01:38:28 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=28.2 < 45 (oversold)
+01:38:28 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $117.15 @ 62823.300000  (balance $585.73 -> $468.58)
+01:38:28 [INFO] drift.main: OPEN  LONG BTC | prob=0.099 entry=62823.300000 TP=63263.063100 SL=62603.418450 size=$117.15
+01:40:49 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1684.360000 exit=1690.390000  PnL=-0.7603 USDC (-0.36%)  bal=$626.89
+01:40:49 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.7603 entry=1684.360000 exit=1690.390000
+01:41:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=19m pnl=+0.595% price=0.080339 entry=0.079864
+01:41:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=-0.086% price=70.160000 entry=70.100000
+01:41:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=+0.101% price=62886.900000 entry=62823.300000
+01:42:13 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079864 exit=0.080254  PnL=+0.4692 USDC (+0.49%)  bal=$754.61
+01:42:13 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.4692 entry=0.079864 exit=0.080254
+01:44:13 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $150.92 @ 0.080105  (balance $754.61 -> $603.69)
+01:44:13 [INFO] drift.main: OPEN  LONG DOGE | prob=0.067 entry=0.080105 TP=0.080746 SL=0.079785 size=$150.92
+01:46:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=-0.100% price=70.170000 entry=70.100000
+01:46:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=+0.103% price=62887.800000 entry=62823.300000
+01:46:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=2m pnl=+0.167% price=0.080239 entry=0.080105
+01:51:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=16m pnl=-0.257% price=70.280000 entry=70.100000
+01:51:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=+0.087% price=62878.100000 entry=62823.300000
+01:51:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=7m pnl=+0.191% price=0.080258 entry=0.080105
+01:56:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=21m pnl=-0.257% price=70.280000 entry=70.100000
+01:56:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=18m pnl=+0.090% price=62879.900000 entry=62823.300000
+01:56:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=12m pnl=+0.189% price=0.080256 entry=0.080105
+01:58:19 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.100000 exit=70.320000  PnL=-0.5246 USDC (-0.31%)  bal=$724.07
+01:58:19 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5246 entry=70.100000 exit=70.320000
+02:00:08 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $144.81 @ 70.250000  (balance $724.07 -> $579.26)
+02:00:08 [INFO] drift.main: OPEN  SHORT SOL | prob=0.220 entry=70.250000 TP=69.828500 SL=70.460750 size=$144.81
+02:01:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=23m pnl=+0.082% price=62875.000000 entry=62823.300000
+02:01:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=17m pnl=+0.133% price=0.080212 entry=0.080105
+02:01:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.014% price=70.260000 entry=70.250000
+02:06:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=28m pnl=+0.075% price=62870.200000 entry=62823.300000
+02:06:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=22m pnl=+0.127% price=0.080206 entry=0.080105
+02:06:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=-0.085% price=70.310000 entry=70.250000
+02:08:33 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $115.85 @ 1691.370000  (balance $579.26 -> $463.41)
+02:08:33 [INFO] drift.main: OPEN  SHORT ETH | prob=0.124 entry=1691.370000 TP=1679.530410 SL=1697.289795 size=$115.85
+02:11:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=33m pnl=+0.173% price=62931.900000 entry=62823.300000
+02:11:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=27m pnl=+0.103% price=0.080187 entry=0.080105
+02:11:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=-0.214% price=70.400000 entry=70.250000
+02:11:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=-0.012% price=1691.580000 entry=1691.370000
+02:13:30 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.250000 exit=70.470000  PnL=-0.6273 USDC (-0.31%)  bal=$607.59
+02:13:30 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6273 entry=70.250000 exit=70.470000
+02:15:11 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $121.52 @ 70.420000  (balance $607.59 -> $486.07)
+02:15:11 [INFO] drift.main: OPEN  SHORT SOL | prob=0.203 entry=70.420000 TP=69.997480 SL=70.631260 size=$121.52
+02:16:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=38m pnl=+0.186% price=62940.100000 entry=62823.300000
+02:16:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=32m pnl=+0.106% price=0.080190 entry=0.080105
+02:16:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=-0.048% price=1692.190000 entry=1691.370000
+02:16:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.071% price=70.370000 entry=70.420000
+02:21:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=43m pnl=+0.265% price=62989.800000 entry=62823.300000
+02:21:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=37m pnl=+0.230% price=0.080289 entry=0.080105
+02:21:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=13m pnl=-0.126% price=1693.500000 entry=1691.370000
+02:21:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=-0.028% price=70.440000 entry=70.420000
+02:26:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=48m pnl=+0.180% price=62936.100000 entry=62823.300000
+02:26:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=42m pnl=+0.220% price=0.080281 entry=0.080105
+02:26:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=18m pnl=-0.018% price=1691.670000 entry=1691.370000
+02:26:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=+0.043% price=70.390000 entry=70.420000
+02:31:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=53m pnl=+0.211% price=62955.600000 entry=62823.300000
+02:31:16 [INFO] drift.main: HOLD  DOGE LONG | elapsed=47m pnl=+0.211% price=0.080274 entry=0.080105
+02:31:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=23m pnl=+0.051% price=1690.510000 entry=1691.370000
+02:31:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=16m pnl=+0.071% price=70.370000 entry=70.420000
+02:33:05 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.080105 exit=0.080070  PnL=-0.2478 USDC (-0.04%)  bal=$636.75
+02:33:05 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.2478 entry=0.080105 exit=0.080070
+02:35:18 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $127.35 @ 0.080161  (balance $636.75 -> $509.40)
+02:35:18 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.094 entry=0.080161 TP=0.079520 SL=0.080482 size=$127.35
+02:36:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=58m pnl=-0.035% price=62801.300000 entry=62823.300000
+02:36:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=28m pnl=+0.291% price=1686.450000 entry=1691.370000
+02:36:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=21m pnl=+0.426% price=70.120000 entry=70.420000
+02:36:16 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=1m pnl=+0.167% price=0.080028 entry=0.080161
+02:36:49 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.420000 exit=70.180000  PnL=+0.2683 USDC (+0.34%)  bal=$631.19
+02:36:49 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2683 entry=70.420000 exit=70.180000
+02:39:41 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $126.24 @ 70.210000  (balance $631.19 -> $504.95)
+02:39:41 [INFO] drift.main: OPEN  SHORT SOL | prob=0.237 entry=70.210000 TP=69.788740 SL=70.420630 size=$126.24
+02:41:16 [INFO] drift.main: HOLD  BTC LONG | elapsed=63m pnl=+0.111% price=62893.300000 entry=62823.300000
+02:41:16 [INFO] drift.main: HOLD  ETH SHORT | elapsed=33m pnl=+0.215% price=1687.740000 entry=1691.370000
+02:41:16 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=6m pnl=-0.029% price=0.080185 entry=0.080161
+02:41:16 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.028% price=70.230000 entry=70.210000
+02:45:50 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1691.370000 exit=1687.440000  PnL=+0.1302 USDC (+0.23%)  bal=$620.93
+02:45:50 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1302 entry=1691.370000 exit=1687.440000
+02:46:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=68m pnl=+0.078% price=62872.600000 entry=62823.300000
+02:46:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=11m pnl=+0.196% price=0.080004 entry=0.080161
+02:46:17 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.085% price=70.150000 entry=70.210000
+02:47:21 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $124.19 @ 1687.440000  (balance $620.93 -> $496.74)
+02:47:21 [INFO] drift.main: OPEN  SHORT ETH | prob=0.142 entry=1687.440000 TP=1675.627920 SL=1693.346040 size=$124.19
+02:51:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=73m pnl=+0.085% price=62876.400000 entry=62823.300000
+02:51:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=16m pnl=+0.163% price=0.080031 entry=0.080161
+02:51:17 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=+0.100% price=70.140000 entry=70.210000
+02:51:17 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.074% price=1686.190000 entry=1687.440000
+02:56:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=78m pnl=+0.063% price=62863.000000 entry=62823.300000
+02:56:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=21m pnl=+0.165% price=0.080029 entry=0.080161
+02:56:17 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=+0.214% price=70.060000 entry=70.210000
+02:56:17 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.095% price=1685.830000 entry=1687.440000
+03:00:58 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1687.440000 exit=1681.360000  PnL=+0.2984 USDC (+0.36%)  bal=$621.23
+03:00:58 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.2984 entry=1687.440000 exit=1681.360000
+03:01:08 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=70.210000 exit=69.950000  PnL=+0.3160 USDC (+0.37%)  bal=$747.78
+03:01:08 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.3160 entry=70.210000 exit=69.950000
+03:01:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=83m pnl=+0.034% price=62844.700000 entry=62823.300000
+03:01:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=26m pnl=+0.374% price=0.079862 entry=0.080161
+03:02:04 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.080161 exit=0.079834  PnL=+0.3676 USDC (+0.41%)  bal=$875.50
+03:02:04 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.3676 entry=0.080161 exit=0.079834
+03:02:39 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $175.10 @ 69.910000  (balance $875.50 -> $700.40)
+03:02:39 [INFO] drift.main: OPEN  SHORT SOL | prob=0.298 entry=69.910000 TP=69.490540 SL=70.119730 size=$175.10
+03:03:10 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $140.08 @ 1680.420000  (balance $700.40 -> $560.32)
+03:03:10 [INFO] drift.main: OPEN  SHORT ETH | prob=0.173 entry=1680.420000 TP=1668.657060 SL=1686.301470 size=$140.08
+03:04:42 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $112.06 @ 0.079788  (balance $560.32 -> $448.26)
+03:04:42 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.122 entry=0.079788 TP=0.079150 SL=0.080107 size=$112.06
+03:06:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=88m pnl=-0.096% price=62763.300000 entry=62823.300000
+03:06:17 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.057% price=69.870000 entry=69.910000
+03:06:17 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=+0.108% price=1678.600000 entry=1680.420000
+03:06:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=+0.036% price=0.079759 entry=0.079788
+03:08:28 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62823.300000 exit=62755.500000  PnL=-0.2670 USDC (-0.11%)  bal=$565.13
+03:08:28 [INFO] drift.main: CLOSE BTC | reason=TIME pnl=$-0.2670 entry=62823.300000 exit=62755.500000
+03:10:38 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=23.4 < 45 (oversold)
+03:10:38 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $113.03 @ 62754.000000  (balance $565.13 -> $452.11)
+03:10:38 [INFO] drift.main: OPEN  LONG BTC | prob=0.151 entry=62754.000000 TP=63193.278000 SL=62534.361000 size=$113.03
+03:11:17 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.129% price=70.000000 entry=69.910000
+03:11:17 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=-0.008% price=1680.550000 entry=1680.420000
+03:11:17 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.183% price=0.079934 entry=0.079788
+03:11:17 [INFO] drift.main: HOLD  BTC LONG | elapsed=1m pnl=+0.040% price=62779.300000 entry=62754.000000
+03:15:05 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.910000 exit=69.030000  PnL=+1.9940 USDC (+1.26%)  bal=$629.20
+03:15:05 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$1.9940 entry=69.910000 exit=69.030000
+03:15:07 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1680.420000 exit=1673.700000  PnL=+0.3921 USDC (+0.40%)  bal=$769.67
+03:15:07 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.3921 entry=1680.420000 exit=1673.700000
+03:15:24 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62754.000000 exit=62516.800000  PnL=-0.5629 USDC (-0.38%)  bal=$882.14
+03:15:24 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.5629 entry=62754.000000 exit=62516.800000
+03:15:33 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079788 exit=0.079127  PnL=+0.7939 USDC (+0.83%)  bal=$995.00
+03:15:33 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.7939 entry=0.079788 exit=0.079127
+03:16:36 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $199.00 @ 68.810000  (balance $995.00 -> $796.00)
+03:16:36 [INFO] drift.main: OPEN  LONG SOL | prob=0.282 entry=68.810000 TP=69.222860 SL=68.603570 size=$199.00
+03:16:36 [INFO] drift.main: HOLD  SOL LONG | elapsed=0m pnl=+0.000% price=68.810000 entry=68.810000
+03:17:07 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $159.20 @ 1663.970000  (balance $796.00 -> $636.80)
+03:17:07 [INFO] drift.main: OPEN  SHORT ETH | prob=0.282 entry=1663.970000 TP=1652.322210 SL=1669.793895 size=$159.20
+03:17:13 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $127.36 @ 0.079116  (balance $636.80 -> $509.44)
+03:17:13 [INFO] drift.main: OPEN  LONG DOGE | prob=0.079 entry=0.079116 TP=0.079748 SL=0.078799 size=$127.36
+03:17:16 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=15.3 < 45 (oversold)
+03:17:16 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $101.89 @ 62533.900000  (balance $509.44 -> $407.55)
+03:17:16 [INFO] drift.main: OPEN  LONG BTC | prob=0.136 entry=62533.900000 TP=62971.637300 SL=62315.031350 size=$101.89
+03:17:35 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=68.810000 exit=68.560000  PnL=-0.9618 USDC (-0.36%)  bal=$605.59
+03:17:35 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.9618 entry=68.810000 exit=68.560000
+03:17:41 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079116 exit=0.078762  PnL=-0.7212 USDC (-0.45%)  bal=$732.23
+03:17:41 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.7212 entry=0.079116 exit=0.078762
+03:18:01 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1663.970000 exit=1657.600000  PnL=+0.4184 USDC (+0.38%)  bal=$891.84
+03:18:01 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.4184 entry=1663.970000 exit=1657.600000
+03:19:23 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $178.37 @ 0.078896  (balance $891.84 -> $713.47)
+03:19:23 [INFO] drift.main: OPEN  LONG DOGE | prob=0.072 entry=0.078896 TP=0.079527 SL=0.078580 size=$178.37
+03:19:29 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $142.69 @ 68.510000  (balance $713.47 -> $570.78)
+03:19:29 [INFO] drift.main: OPEN  LONG SOL | prob=0.243 entry=68.510000 TP=68.921060 SL=68.304470 size=$142.69
+03:20:03 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $114.16 @ 1650.640000  (balance $570.78 -> $456.62)
+03:20:03 [INFO] drift.main: OPEN  SHORT ETH | prob=0.413 entry=1650.640000 TP=1639.085520 SL=1656.417240 size=$114.16
+03:20:22 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62533.900000 exit=62309.600000  PnL=-0.4877 USDC (-0.36%)  bal=$558.02
+03:20:22 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.4877 entry=62533.900000 exit=62309.600000
+03:21:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=2m pnl=+0.166% price=0.079027 entry=0.078896
+03:21:36 [INFO] drift.main: HOLD  SOL LONG | elapsed=2m pnl=+0.307% price=68.720000 entry=68.510000
+03:21:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=-0.297% price=1655.540000 entry=1650.640000
+03:22:10 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=68.510000 exit=68.720000  PnL=+0.2662 USDC (+0.31%)  bal=$700.98
+03:22:10 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2662 entry=68.510000 exit=68.720000
+03:22:25 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=18.1 < 45 (oversold)
+03:22:25 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $140.20 @ 62414.400000  (balance $700.98 -> $560.79)
+03:22:25 [INFO] drift.main: OPEN  LONG BTC | prob=0.121 entry=62414.400000 TP=62851.300800 SL=62195.949600 size=$140.20
+03:24:26 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078896 exit=0.078366  PnL=-1.4129 USDC (-0.67%)  bal=$737.74
+03:24:26 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-1.4129 entry=0.078896 exit=0.078366
+03:24:29 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62414.400000 exit=62170.100000  PnL=-0.7170 USDC (-0.39%)  bal=$877.22
+03:24:29 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.7170 entry=62414.400000 exit=62170.100000
+03:24:35 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1650.640000 exit=1643.050000  PnL=+0.3879 USDC (+0.46%)  bal=$991.77
+03:24:35 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.3879 entry=1650.640000 exit=1643.050000
+03:24:43 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $198.35 @ 68.280000  (balance $991.77 -> $793.41)
+03:24:43 [INFO] drift.main: OPEN  SHORT SOL | prob=0.374 entry=68.280000 TP=67.870320 SL=68.484840 size=$198.35
+03:26:07 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $158.68 @ 0.078739  (balance $793.41 -> $634.73)
+03:26:07 [INFO] drift.main: OPEN  LONG DOGE | prob=0.061 entry=0.078739 TP=0.079369 SL=0.078424 size=$158.68
+03:26:11 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=16.8 < 45 (oversold)
+03:26:11 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $126.95 @ 62149.000000  (balance $634.73 -> $507.78)
+03:26:11 [INFO] drift.main: OPEN  LONG BTC | prob=0.107 entry=62149.000000 TP=62584.043000 SL=61931.478500 size=$126.95
+03:26:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.161% price=68.390000 entry=68.280000
+03:26:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=-0.077% price=0.078678 entry=0.078739
+03:26:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=-0.060% price=62112.000000 entry=62149.000000
+03:26:46 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $101.56 @ 1645.680000  (balance $507.78 -> $406.23)
+03:26:46 [INFO] drift.main: OPEN  SHORT ETH | prob=0.327 entry=1645.680000 TP=1634.160240 SL=1651.439880 size=$101.56
+03:28:10 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62149.000000 exit=61881.200000  PnL=-0.6993 USDC (-0.43%)  bal=$532.47
+03:28:10 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6993 entry=62149.000000 exit=61881.200000
+03:28:31 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1645.680000 exit=1640.840000  PnL=+0.1768 USDC (+0.29%)  bal=$634.21
+03:28:31 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1768 entry=1645.680000 exit=1640.840000
+03:29:10 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.280000 exit=68.560000  PnL=-1.0514 USDC (-0.41%)  bal=$831.51
+03:29:10 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-1.0514 entry=68.280000 exit=68.560000
+03:30:29 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $166.30 @ 1643.310000  (balance $831.51 -> $665.21)
+03:30:29 [INFO] drift.main: OPEN  SHORT ETH | prob=0.214 entry=1643.310000 TP=1631.806830 SL=1649.061585 size=$166.30
+03:30:39 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=14.4 < 45 (oversold)
+03:30:39 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $133.04 @ 62133.600000  (balance $665.21 -> $532.17)
+03:30:39 [INFO] drift.main: OPEN  LONG BTC | prob=0.114 entry=62133.600000 TP=62568.535200 SL=61916.132400 size=$133.04
+03:30:42 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $106.43 @ 68.460000  (balance $532.17 -> $425.73)
+03:30:42 [INFO] drift.main: OPEN  SHORT SOL | prob=0.317 entry=68.460000 TP=68.049240 SL=68.665380 size=$106.43
+03:31:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=+0.085% price=0.078806 entry=0.078739
+03:31:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.181% price=1646.290000 entry=1643.310000
+03:31:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=1m pnl=+0.020% price=62145.800000 entry=62133.600000
+03:31:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.234% price=68.620000 entry=68.460000
+03:33:51 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.460000 exit=68.670000  PnL=-0.4542 USDC (-0.31%)  bal=$531.71
+03:33:51 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.4542 entry=68.460000 exit=68.670000
+03:36:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=+0.379% price=0.079037 entry=0.078739
+03:36:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.346% price=1649.000000 entry=1643.310000
+03:36:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=6m pnl=+0.264% price=62297.500000 entry=62133.600000
+03:36:37 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $106.34 @ 68.760000  (balance $531.71 -> $425.37)
+03:36:37 [INFO] drift.main: OPEN  SHORT SOL | prob=0.314 entry=68.760000 TP=68.347440 SL=68.966280 size=$106.34
+03:37:05 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1643.310000 exit=1649.420000  PnL=-0.8179 USDC (-0.37%)  bal=$590.85
+03:37:05 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.8179 entry=1643.310000 exit=1649.420000
+03:37:36 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078739 exit=0.078950  PnL=+0.2344 USDC (+0.27%)  bal=$749.77
+03:37:36 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.2344 entry=0.078739 exit=0.078950
+03:38:37 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $149.95 @ 1646.400000  (balance $749.77 -> $599.82)
+03:38:37 [INFO] drift.main: OPEN  SHORT ETH | prob=0.116 entry=1646.400000 TP=1634.875200 SL=1652.162400 size=$149.95
+03:39:28 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $119.96 @ 0.078896  (balance $599.82 -> $479.85)
+03:39:28 [INFO] drift.main: OPEN  LONG DOGE | prob=0.066 entry=0.078896 TP=0.079527 SL=0.078581 size=$119.96
+03:41:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=11m pnl=+0.289% price=62313.100000 entry=62133.600000
+03:41:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=-0.044% price=68.790000 entry=68.760000
+03:41:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=-0.164% price=1649.100000 entry=1646.400000
+03:41:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=2m pnl=+0.287% price=0.079122 entry=0.078896
+03:41:44 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62133.600000 exit=62297.400000  PnL=+0.1911 USDC (+0.26%)  bal=$613.09
+03:41:44 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.1911 entry=62133.600000 exit=62297.400000
+03:43:25 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078896 exit=0.079121  PnL=+0.1972 USDC (+0.28%)  bal=$733.25
+03:43:25 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1972 entry=0.078896 exit=0.079121
+03:44:45 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=22.4 < 45 (oversold)
+03:44:45 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $146.65 @ 62350.200000  (balance $733.25 -> $586.60)
+03:44:45 [INFO] drift.main: OPEN  LONG BTC | prob=0.113 entry=62350.200000 TP=62786.651400 SL=62131.974300 size=$146.65
+03:45:27 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $117.32 @ 0.079074  (balance $586.60 -> $469.28)
+03:45:27 [INFO] drift.main: OPEN  LONG DOGE | prob=0.070 entry=0.079074 TP=0.079706 SL=0.078758 size=$117.32
+03:46:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.218% price=68.610000 entry=68.760000
+03:46:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=+0.038% price=1645.780000 entry=1646.400000
+03:46:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=-0.119% price=62276.200000 entry=62350.200000
+03:46:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=1m pnl=-0.079% price=0.079011 entry=0.079074
+03:51:30 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.760000 exit=68.560000  PnL=+0.1817 USDC (+0.29%)  bal=$575.80
+03:51:30 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1817 entry=68.760000 exit=68.560000
+03:51:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=13m pnl=+0.009% price=1646.260000 entry=1646.400000
+03:51:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=-0.111% price=62280.800000 entry=62350.200000
+03:51:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=6m pnl=-0.063% price=0.079024 entry=0.079074
+03:53:39 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $115.16 @ 68.680000  (balance $575.80 -> $460.64)
+03:53:39 [INFO] drift.main: OPEN  SHORT SOL | prob=0.217 entry=68.680000 TP=68.267920 SL=68.886040 size=$115.16
+03:56:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=18m pnl=-0.048% price=1647.190000 entry=1646.400000
+03:56:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=+0.019% price=62362.300000 entry=62350.200000
+03:56:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=11m pnl=-0.018% price=0.079060 entry=0.079074
+03:56:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.087% price=68.620000 entry=68.680000
+04:01:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=23m pnl=-0.177% price=1649.320000 entry=1646.400000
+04:01:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=+0.014% price=62359.000000 entry=62350.200000
+04:01:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=16m pnl=+0.060% price=0.079121 entry=0.079074
+04:01:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.189% price=68.810000 entry=68.680000
+04:06:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=28m pnl=-0.160% price=1649.030000 entry=1646.400000
+04:06:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=-0.025% price=62334.600000 entry=62350.200000
+04:06:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=21m pnl=+0.035% price=0.079102 entry=0.079074
+04:06:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=13m pnl=-0.131% price=68.770000 entry=68.680000
+04:09:42 [INFO] drift.main: === Discovery cycle starting ===
+04:09:42 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+04:09:42 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+04:09:42 [INFO] drift.main: Active watchlist: ['ETH', 'XRP', 'DOGE', 'BTC', 'SOL']
+04:11:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=33m pnl=-0.188% price=1649.500000 entry=1646.400000
+04:11:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=+0.073% price=62395.500000 entry=62350.200000
+04:11:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=26m pnl=+0.047% price=0.079111 entry=0.079074
+04:11:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=18m pnl=-0.131% price=68.770000 entry=68.680000
+04:16:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=38m pnl=-0.210% price=1649.860000 entry=1646.400000
+04:16:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=32m pnl=+0.073% price=62395.500000 entry=62350.200000
+04:16:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=31m pnl=+0.049% price=0.079112 entry=0.079074
+04:16:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=23m pnl=-0.233% price=68.840000 entry=68.680000
+04:21:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=43m pnl=-0.218% price=1649.990000 entry=1646.400000
+04:21:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=37m pnl=+0.077% price=62398.100000 entry=62350.200000
+04:21:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=36m pnl=+0.053% price=0.079116 entry=0.079074
+04:21:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=28m pnl=-0.248% price=68.850000 entry=68.680000
+04:22:05 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.680000 exit=68.900000  PnL=-0.5071 USDC (-0.32%)  bal=$575.30
+04:22:05 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5071 entry=68.680000 exit=68.900000
+04:23:37 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1646.400000 exit=1651.520000  PnL=-0.6463 USDC (-0.31%)  bal=$724.60
+04:23:37 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.6463 entry=1646.400000 exit=1651.520000
+04:26:22 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $144.92 @ 68.860000  (balance $724.60 -> $579.68)
+04:26:22 [INFO] drift.main: OPEN  SHORT SOL | prob=0.231 entry=68.860000 TP=68.446840 SL=69.066580 size=$144.92
+04:26:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=42m pnl=+0.114% price=62421.400000 entry=62350.200000
+04:26:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=41m pnl=+0.038% price=0.079104 entry=0.079074
+04:26:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.073% price=68.810000 entry=68.860000
+04:27:38 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $115.94 @ 1651.670000  (balance $579.68 -> $463.75)
+04:27:38 [INFO] drift.main: OPEN  SHORT ETH | prob=0.117 entry=1651.670000 TP=1640.108310 SL=1657.450845 size=$115.94
+04:31:06 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079074 exit=0.079056  PnL=-0.1679 USDC (-0.02%)  bal=$580.90
+04:31:06 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.1679 entry=0.079074 exit=0.079056
+04:31:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=47m pnl=+0.101% price=62413.200000 entry=62350.200000
+04:31:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.044% price=68.830000 entry=68.860000
+04:31:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.059% price=1650.690000 entry=1651.670000
+04:33:02 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $116.18 @ 0.079099  (balance $580.90 -> $464.72)
+04:33:02 [INFO] drift.main: OPEN  LONG DOGE | prob=0.061 entry=0.079099 TP=0.079732 SL=0.078783 size=$116.18
+04:36:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=52m pnl=+0.110% price=62418.900000 entry=62350.200000
+04:36:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.015% price=68.850000 entry=68.860000
+04:36:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.042% price=1650.970000 entry=1651.670000
+04:36:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=4m pnl=-0.000% price=0.079099 entry=0.079099
+04:41:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=57m pnl=-0.058% price=62314.100000 entry=62350.200000
+04:41:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=+0.218% price=68.710000 entry=68.860000
+04:41:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=+0.222% price=1648.000000 entry=1651.670000
+04:41:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=9m pnl=-0.236% price=0.078912 entry=0.079099
+04:46:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=62m pnl=-0.059% price=62313.400000 entry=62350.200000
+04:46:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=+0.131% price=68.770000 entry=68.860000
+04:46:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=19m pnl=+0.161% price=1649.010000 entry=1651.670000
+04:46:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=14m pnl=-0.140% price=0.078988 entry=0.079099
+04:51:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=67m pnl=-0.083% price=62298.700000 entry=62350.200000
+04:51:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=25m pnl=-0.058% price=68.900000 entry=68.860000
+04:51:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=24m pnl=+0.132% price=1649.490000 entry=1651.670000
+04:51:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=19m pnl=-0.204% price=0.078938 entry=0.079099
+04:56:36 [INFO] drift.main: HOLD  BTC LONG | elapsed=72m pnl=-0.065% price=62309.500000 entry=62350.200000
+04:56:36 [INFO] drift.main: HOLD  SOL SHORT | elapsed=30m pnl=+0.058% price=68.820000 entry=68.860000
+04:56:36 [INFO] drift.main: HOLD  ETH SHORT | elapsed=29m pnl=+0.163% price=1648.970000 entry=1651.670000
+04:56:36 [INFO] drift.main: HOLD  DOGE LONG | elapsed=24m pnl=-0.200% price=0.078941 entry=0.079099
+05:01:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=77m pnl=-0.028% price=62332.600000 entry=62350.200000
+05:01:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=35m pnl=-0.058% price=68.900000 entry=68.860000
+05:01:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=34m pnl=+0.108% price=1649.880000 entry=1651.670000
+05:01:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=29m pnl=-0.178% price=0.078958 entry=0.079099
+05:02:46 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.860000 exit=69.120000  PnL=-0.7211 USDC (-0.38%)  bal=$608.92
+05:02:46 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7211 entry=68.860000 exit=69.120000
+05:04:38 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $121.78 @ 69.100000  (balance $608.92 -> $487.13)
+05:04:38 [INFO] drift.main: OPEN  SHORT SOL | prob=0.212 entry=69.100000 TP=68.685400 SL=69.307300 size=$121.78
+05:06:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=82m pnl=+0.203% price=62476.900000 entry=62350.200000
+05:06:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=39m pnl=-0.253% price=1655.850000 entry=1651.670000
+05:06:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=34m pnl=+0.124% price=0.079198 entry=0.079099
+05:06:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.087% price=69.040000 entry=69.100000
+05:11:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=87m pnl=+0.041% price=62376.000000 entry=62350.200000
+05:11:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=44m pnl=-0.153% price=1654.200000 entry=1651.670000
+05:11:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=39m pnl=+0.072% price=0.079156 entry=0.079099
+05:11:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.217% price=68.950000 entry=69.100000
+05:12:38 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1651.670000 exit=1653.780000  PnL=-0.2872 USDC (-0.13%)  bal=$602.78
+05:12:38 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.2872 entry=1651.670000 exit=1653.780000
+05:16:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=92m pnl=+0.034% price=62371.200000 entry=62350.200000
+05:16:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=44m pnl=+0.041% price=0.079131 entry=0.079099
+05:16:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=+0.260% price=68.920000 entry=69.100000
+05:17:17 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62350.200000 exit=62350.100000  PnL=-0.1762 USDC (-0.00%)  bal=$749.26
+05:17:17 [INFO] drift.main: CLOSE BTC | reason=TIME pnl=$-0.1762 entry=62350.200000 exit=62350.100000
+05:17:24 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $149.85 @ 1652.940000  (balance $749.26 -> $599.41)
+05:17:24 [INFO] drift.main: OPEN  SHORT ETH | prob=0.125 entry=1652.940000 TP=1641.369420 SL=1658.725290 size=$149.85
+05:17:53 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.100000 exit=68.900000  PnL=+0.2063 USDC (+0.29%)  bal=$721.40
+05:17:53 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2063 entry=69.100000 exit=68.900000
+05:18:02 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079099 exit=0.078989  PnL=-0.3014 USDC (-0.14%)  bal=$837.27
+05:18:02 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.3014 entry=0.079099 exit=0.078989
+05:19:38 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $167.45 @ 0.079099  (balance $837.27 -> $669.82)
+05:19:38 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.078 entry=0.079099 TP=0.078466 SL=0.079415 size=$167.45
+05:19:41 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=25.5 < 45 (oversold)
+05:19:41 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $133.96 @ 62354.600000  (balance $669.82 -> $535.85)
+05:19:41 [INFO] drift.main: OPEN  LONG BTC | prob=0.133 entry=62354.600000 TP=62791.082200 SL=62136.358900 size=$133.96
+05:20:27 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $107.17 @ 68.870000  (balance $535.85 -> $428.68)
+05:20:27 [INFO] drift.main: OPEN  SHORT SOL | prob=0.237 entry=68.870000 TP=68.456780 SL=69.076610 size=$107.17
+05:21:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.018% price=1652.650000 entry=1652.940000
+05:21:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=-0.025% price=0.079118 entry=0.079099
+05:21:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=+0.001% price=62355.100000 entry=62354.600000
+05:21:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.029% price=68.890000 entry=68.870000
+05:26:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.033% price=1652.390000 entry=1652.940000
+05:26:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=+0.021% price=0.079083 entry=0.079099
+05:26:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=-0.106% price=62288.400000 entry=62354.600000
+05:26:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.029% price=68.850000 entry=68.870000
+05:31:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=+0.051% price=1652.100000 entry=1652.940000
+05:31:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=+0.110% price=0.079012 entry=0.079099
+05:31:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=-0.122% price=62278.700000 entry=62354.600000
+05:31:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=+0.029% price=68.850000 entry=68.870000
+05:36:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=19m pnl=+0.105% price=1651.210000 entry=1652.940000
+05:36:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=+0.093% price=0.079025 entry=0.079099
+05:36:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=-0.119% price=62280.500000 entry=62354.600000
+05:36:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=16m pnl=+0.073% price=68.820000 entry=68.870000
+05:41:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=24m pnl=+0.138% price=1650.660000 entry=1652.940000
+05:41:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=+0.184% price=0.078953 entry=0.079099
+05:41:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=-0.219% price=62218.300000 entry=62354.600000
+05:41:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=21m pnl=+0.160% price=68.760000 entry=68.870000
+05:46:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=29m pnl=+0.276% price=1648.370000 entry=1652.940000
+05:46:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=27m pnl=+0.251% price=0.078900 entry=0.079099
+05:46:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=-0.277% price=62182.100000 entry=62354.600000
+05:46:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=26m pnl=+0.334% price=68.640000 entry=68.870000
+05:49:33 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1652.940000 exit=1649.090000  PnL=+0.1692 USDC (+0.23%)  bal=$578.70
+05:49:33 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1692 entry=1652.940000 exit=1649.090000
+05:51:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=32m pnl=+0.255% price=0.078897 entry=0.079099
+05:51:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=32m pnl=-0.268% price=62187.800000 entry=62354.600000
+05:51:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=31m pnl=+0.421% price=68.580000 entry=68.870000
+05:51:41 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $115.74 @ 1648.800000  (balance $578.70 -> $462.96)
+05:51:41 [INFO] drift.main: OPEN  SHORT ETH | prob=0.142 entry=1648.800000 TP=1637.258400 SL=1654.570800 size=$115.74
+05:52:53 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.870000 exit=68.700000  PnL=+0.1359 USDC (+0.25%)  bal=$570.27
+05:52:53 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1359 entry=68.870000 exit=68.700000
+05:55:36 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $114.05 @ 68.670000  (balance $570.27 -> $456.22)
+05:55:36 [INFO] drift.main: OPEN  SHORT SOL | prob=0.242 entry=68.670000 TP=68.257980 SL=68.876010 size=$114.05
+05:56:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=37m pnl=+0.108% price=0.079014 entry=0.079099
+05:56:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=37m pnl=-0.212% price=62222.700000 entry=62354.600000
+05:56:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=-0.093% price=1650.330000 entry=1648.800000
+05:56:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.058% price=68.710000 entry=68.670000
+06:01:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=42m pnl=+0.064% price=0.079048 entry=0.079099
+06:01:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=42m pnl=-0.094% price=62295.900000 entry=62354.600000
+06:01:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=-0.181% price=1651.790000 entry=1648.800000
+06:01:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=-0.218% price=68.820000 entry=68.670000
+06:02:53 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.670000 exit=68.940000  PnL=-0.5853 USDC (-0.39%)  bal=$569.69
+06:02:53 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5853 entry=68.670000 exit=68.940000
+06:04:26 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $113.94 @ 68.840000  (balance $569.69 -> $455.75)
+06:04:26 [INFO] drift.main: OPEN  SHORT SOL | prob=0.224 entry=68.840000 TP=68.426960 SL=69.046520 size=$113.94
+06:06:37 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=47m pnl=+0.036% price=0.079071 entry=0.079099
+06:06:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=47m pnl=-0.081% price=62304.200000 entry=62354.600000
+06:06:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=-0.167% price=1651.560000 entry=1648.800000
+06:06:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.073% price=68.890000 entry=68.840000
+06:07:05 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079099 exit=0.079131  PnL=-0.2697 USDC (-0.04%)  bal=$622.93
+06:07:05 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.2697 entry=0.079099 exit=0.079131
+06:08:40 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $124.59 @ 0.079119  (balance $622.93 -> $498.35)
+06:08:40 [INFO] drift.main: OPEN  LONG DOGE | prob=0.076 entry=0.079119 TP=0.079752 SL=0.078803 size=$124.59
+06:11:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=52m pnl=-0.102% price=62291.200000 entry=62354.600000
+06:11:37 [INFO] drift.main: HOLD  ETH SHORT | elapsed=20m pnl=-0.249% price=1652.900000 entry=1648.800000
+06:11:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=-0.044% price=68.870000 entry=68.840000
+06:11:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=-0.053% price=0.079077 entry=0.079119
+06:16:17 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1648.800000 exit=1654.990000  PnL=-0.5734 USDC (-0.38%)  bal=$613.51
+06:16:17 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.5734 entry=1648.800000 exit=1654.990000
+06:16:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=57m pnl=-0.021% price=62341.600000 entry=62354.600000
+06:16:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.174% price=68.960000 entry=68.840000
+06:16:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=8m pnl=+0.086% price=0.079187 entry=0.079119
+06:20:59 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.840000 exit=69.120000  PnL=-0.6002 USDC (-0.41%)  bal=$726.85
+06:20:59 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6002 entry=68.840000 exit=69.120000
+06:21:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=62m pnl=+0.173% price=62462.400000 entry=62354.600000
+06:21:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=13m pnl=+0.349% price=0.079396 entry=0.079119
+06:23:10 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $145.37 @ 69.110000  (balance $726.85 -> $581.48)
+06:23:10 [INFO] drift.main: OPEN  SHORT SOL | prob=0.225 entry=69.110000 TP=68.695340 SL=69.317330 size=$145.37
+06:24:18 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079119 exit=0.079335  PnL=+0.1906 USDC (+0.27%)  bal=$706.26
+06:24:18 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1906 entry=0.079119 exit=0.079335
+06:26:10 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $141.25 @ 0.079311  (balance $706.26 -> $565.01)
+06:26:10 [INFO] drift.main: OPEN  LONG DOGE | prob=0.078 entry=0.079311 TP=0.079945 SL=0.078993 size=$141.25
+06:26:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=67m pnl=+0.150% price=62448.000000 entry=62354.600000
+06:26:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.188% price=68.980000 entry=69.110000
+06:26:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=-0.019% price=0.079295 entry=0.079311
+06:31:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=72m pnl=+0.189% price=62472.400000 entry=62354.600000
+06:31:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=+0.014% price=69.100000 entry=69.110000
+06:31:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=-0.031% price=0.079286 entry=0.079311
+06:35:37 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62354.600000 exit=62495.300000  PnL=+0.1415 USDC (+0.23%)  bal=$699.11
+06:35:37 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.1415 entry=62354.600000 exit=62495.300000
+06:36:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=13m pnl=-0.014% price=69.120000 entry=69.110000
+06:36:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=+0.033% price=0.079337 entry=0.079311
+06:38:30 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=42.0 < 45 (oversold)
+06:38:30 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $139.82 @ 62503.700000  (balance $699.11 -> $559.29)
+06:38:30 [INFO] drift.main: OPEN  LONG BTC | prob=0.138 entry=62503.700000 TP=62941.225900 SL=62284.937050 size=$139.82
+06:41:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=18m pnl=-0.101% price=69.180000 entry=69.110000
+06:41:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=15m pnl=+0.158% price=0.079436 entry=0.079311
+06:41:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=+0.076% price=62551.000000 entry=62503.700000
+06:46:37 [INFO] drift.main: HOLD  SOL SHORT | elapsed=23m pnl=-0.116% price=69.190000 entry=69.110000
+06:46:37 [INFO] drift.main: HOLD  DOGE LONG | elapsed=20m pnl=+0.206% price=0.079474 entry=0.079311
+06:46:37 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=-0.025% price=62488.200000 entry=62503.700000
+06:49:25 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $111.86 @ 1658.000000  (balance $559.29 -> $447.43)
+06:49:25 [INFO] drift.main: OPEN  SHORT ETH | prob=0.117 entry=1658.000000 TP=1646.394000 SL=1663.803000 size=$111.86
+06:51:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=28m pnl=+0.072% price=69.060000 entry=69.110000
+06:51:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=25m pnl=+0.086% price=0.079379 entry=0.079311
+06:51:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=-0.226% price=62362.500000 entry=62503.700000
+06:51:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=+0.054% price=1657.110000 entry=1658.000000
+06:56:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=33m pnl=-0.058% price=69.150000 entry=69.110000
+06:56:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=30m pnl=+0.156% price=0.079434 entry=0.079311
+06:56:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=18m pnl=-0.121% price=62427.900000 entry=62503.700000
+06:56:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=7m pnl=-0.009% price=1658.150000 entry=1658.000000
+07:01:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=38m pnl=-0.174% price=69.230000 entry=69.110000
+07:01:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=35m pnl=+0.222% price=0.079486 entry=0.079311
+07:01:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=23m pnl=-0.094% price=62445.000000 entry=62503.700000
+07:01:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=12m pnl=-0.024% price=1658.390000 entry=1658.000000
+07:04:11 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079311 exit=0.079486  PnL=+0.1434 USDC (+0.22%)  bal=$588.83
+07:04:11 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1434 entry=0.079311 exit=0.079486
+07:06:14 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $117.77 @ 0.079492  (balance $588.83 -> $471.06)
+07:06:14 [INFO] drift.main: OPEN  LONG DOGE | prob=0.068 entry=0.079492 TP=0.080128 SL=0.079174 size=$117.77
+07:06:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=43m pnl=-0.087% price=69.170000 entry=69.110000
+07:06:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=28m pnl=-0.164% price=62401.100000 entry=62503.700000
+07:06:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=17m pnl=-0.013% price=1658.210000 entry=1658.000000
+07:06:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=+0.000% price=0.079492 entry=0.079492
+07:08:10 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.110000 exit=69.170000  PnL=-0.3007 USDC (-0.09%)  bal=$616.13
+07:08:10 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.3007 entry=69.110000 exit=69.170000
+07:09:42 [INFO] drift.main: === Discovery cycle starting ===
+07:09:42 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+07:09:42 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+07:09:42 [INFO] drift.main: Active watchlist: ['ETH', 'XRP', 'DOGE', 'BTC', 'SOL']
+07:10:39 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $123.23 @ 69.120000  (balance $616.13 -> $492.90)
+07:10:39 [INFO] drift.main: OPEN  SHORT SOL | prob=0.248 entry=69.120000 TP=68.705280 SL=69.327360 size=$123.23
+07:11:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=33m pnl=-0.246% price=62350.100000 entry=62503.700000
+07:11:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=22m pnl=+0.144% price=1655.620000 entry=1658.000000
+07:11:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=+0.053% price=0.079534 entry=0.079492
+07:11:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.029% price=69.100000 entry=69.120000
+07:16:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=38m pnl=-0.255% price=62344.300000 entry=62503.700000
+07:16:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=27m pnl=+0.115% price=1656.090000 entry=1658.000000
+07:16:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=-0.068% price=0.079438 entry=0.079492
+07:16:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.087% price=69.060000 entry=69.120000
+07:21:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=43m pnl=-0.302% price=62314.700000 entry=62503.700000
+07:21:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=32m pnl=+0.122% price=1655.970000 entry=1658.000000
+07:21:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=15m pnl=-0.130% price=0.079389 entry=0.079492
+07:21:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=+0.072% price=69.070000 entry=69.120000
+07:26:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=48m pnl=-0.305% price=62312.800000 entry=62503.700000
+07:26:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=37m pnl=+0.139% price=1655.700000 entry=1658.000000
+07:26:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=20m pnl=-0.204% price=0.079329 entry=0.079492
+07:26:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=16m pnl=+0.145% price=69.020000 entry=69.120000
+07:26:45 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62503.700000 exit=62278.600000  PnL=-0.6713 USDC (-0.36%)  bal=$632.06
+07:26:45 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6713 entry=62503.700000 exit=62278.600000
+07:29:42 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=37.6 < 45 (oversold)
+07:29:42 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $126.41 @ 62318.900000  (balance $632.06 -> $505.64)
+07:29:42 [INFO] drift.main: OPEN  LONG BTC | prob=0.111 entry=62318.900000 TP=62755.132300 SL=62100.783850 size=$126.41
+07:31:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=42m pnl=+0.045% price=1657.250000 entry=1658.000000
+07:31:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=25m pnl=-0.019% price=0.079476 entry=0.079492
+07:31:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=21m pnl=-0.072% price=69.170000 entry=69.120000
+07:31:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=+0.095% price=62377.900000 entry=62318.900000
+07:36:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=47m pnl=+0.069% price=1656.850000 entry=1658.000000
+07:36:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=30m pnl=-0.060% price=0.079444 entry=0.079492
+07:36:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=26m pnl=+0.058% price=69.080000 entry=69.120000
+07:36:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=+0.000% price=62319.000000 entry=62318.900000
+07:41:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=52m pnl=+0.050% price=1657.170000 entry=1658.000000
+07:41:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=35m pnl=-0.149% price=0.079373 entry=0.079492
+07:41:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=31m pnl=+0.101% price=69.050000 entry=69.120000
+07:41:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=-0.082% price=62268.000000 entry=62318.900000
+07:46:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=57m pnl=+0.148% price=1655.540000 entry=1658.000000
+07:46:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=40m pnl=-0.065% price=0.079440 entry=0.079492
+07:46:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=36m pnl=+0.159% price=69.010000 entry=69.120000
+07:46:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=-0.120% price=62244.300000 entry=62318.900000
+07:51:15 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079492 exit=0.079363  PnL=-0.3321 USDC (-0.16%)  bal=$623.08
+07:51:15 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.3321 entry=0.079492 exit=0.079363
+07:51:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=62m pnl=+0.284% price=1653.290000 entry=1658.000000
+07:51:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=41m pnl=+0.318% price=68.900000 entry=69.120000
+07:51:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=-0.204% price=62192.000000 entry=62318.900000
+07:53:02 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $124.62 @ 0.079280  (balance $623.08 -> $498.46)
+07:53:02 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.082 entry=0.079280 TP=0.078646 SL=0.079597 size=$124.62
+07:53:54 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1658.000000 exit=1653.390000  PnL=+0.1768 USDC (+0.28%)  bal=$610.50
+07:53:54 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1768 entry=1658.000000 exit=1653.390000
+07:55:36 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.120000 exit=68.900000  PnL=+0.2443 USDC (+0.32%)  bal=$733.97
+07:55:36 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2443 entry=69.120000 exit=68.900000
+07:56:32 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $146.79 @ 1653.370000  (balance $733.97 -> $587.17)
+07:56:32 [INFO] drift.main: OPEN  SHORT ETH | prob=0.154 entry=1653.370000 TP=1641.796410 SL=1659.156795 size=$146.79
+07:56:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=-0.186% price=62203.100000 entry=62318.900000
+07:56:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=4m pnl=-0.089% price=0.079350 entry=0.079280
+07:56:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.000% price=1653.370000 entry=1653.370000
+07:57:29 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $117.43 @ 68.860000  (balance $587.17 -> $469.74)
+07:57:29 [INFO] drift.main: OPEN  SHORT SOL | prob=0.272 entry=68.860000 TP=68.446840 SL=69.066580 size=$117.43
+08:01:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=32m pnl=-0.231% price=62174.700000 entry=62318.900000
+08:01:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=9m pnl=-0.101% price=0.079360 entry=0.079280
+08:01:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=+0.076% price=1652.120000 entry=1653.370000
+08:01:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.073% price=68.910000 entry=68.860000
+08:06:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=37m pnl=-0.327% price=62115.200000 entry=62318.900000
+08:06:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=14m pnl=+0.118% price=0.079186 entry=0.079280
+08:06:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=+0.143% price=1651.000000 entry=1653.370000
+08:06:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=+0.145% price=68.760000 entry=68.860000
+08:09:17 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62318.900000 exit=62090.600000  PnL=-0.6148 USDC (-0.37%)  bal=$595.54
+08:09:17 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.6148 entry=62318.900000 exit=62090.600000
+08:11:17 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=42.2 < 45 (oversold)
+08:11:17 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $119.11 @ 62023.100000  (balance $595.54 -> $476.43)
+08:11:17 [INFO] drift.main: OPEN  LONG BTC | prob=0.126 entry=62023.100000 TP=62457.261700 SL=61806.019150 size=$119.11
+08:11:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=19m pnl=+0.084% price=0.079213 entry=0.079280
+08:11:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=+0.302% price=1648.380000 entry=1653.370000
+08:11:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=+0.160% price=68.750000 entry=68.860000
+08:11:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.000% price=62023.100000 entry=62023.100000
+08:13:13 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1653.370000 exit=1649.260000  PnL=+0.1888 USDC (+0.25%)  bal=$623.41
+08:13:13 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1888 entry=1653.370000 exit=1649.260000
+08:15:41 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $124.68 @ 1650.170000  (balance $623.41 -> $498.73)
+08:15:41 [INFO] drift.main: OPEN  SHORT ETH | prob=0.129 entry=1650.170000 TP=1638.618810 SL=1655.945595 size=$124.68
+08:16:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=24m pnl=+0.067% price=0.079227 entry=0.079280
+08:16:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=+0.044% price=68.830000 entry=68.860000
+08:16:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=+0.085% price=62075.600000 entry=62023.100000
+08:16:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=+0.058% price=1649.220000 entry=1650.170000
+08:21:38 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=29m pnl=+0.084% price=0.079213 entry=0.079280
+08:21:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=+0.029% price=68.840000 entry=68.860000
+08:21:38 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=+0.072% price=62067.500000 entry=62023.100000
+08:21:38 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=+0.087% price=1648.730000 entry=1650.170000
+08:26:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=34m pnl=+0.259% price=0.079074 entry=0.079280
+08:26:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=29m pnl=+0.218% price=68.710000 entry=68.860000
+08:26:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=15m pnl=-0.056% price=61988.600000 entry=62023.100000
+08:26:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=11m pnl=+0.135% price=1647.940000 entry=1650.170000
+08:27:45 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.860000 exit=68.700000  PnL=+0.1319 USDC (+0.23%)  bal=$616.29
+08:27:45 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1319 entry=68.860000 exit=68.700000
+08:29:22 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $123.26 @ 68.700000  (balance $616.29 -> $493.04)
+08:29:22 [INFO] drift.main: OPEN  SHORT SOL | prob=0.274 entry=68.700000 TP=68.287800 SL=68.906100 size=$123.26
+08:31:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=39m pnl=+0.353% price=0.079000 entry=0.079280
+08:31:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=20m pnl=-0.183% price=61909.500000 entry=62023.100000
+08:31:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=16m pnl=+0.350% price=1644.400000 entry=1650.170000
+08:31:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.175% price=68.580000 entry=68.700000
+08:31:44 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1650.170000 exit=1646.180000  PnL=+0.1519 USDC (+0.24%)  bal=$617.87
+08:31:44 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1519 entry=1650.170000 exit=1646.180000
+08:32:05 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.700000 exit=69.220000  PnL=-1.0809 USDC (-0.76%)  bal=$740.05
+08:32:05 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-1.0809 entry=68.700000 exit=69.220000
+08:32:52 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079280 exit=0.079717  PnL=-0.8366 USDC (-0.55%)  bal=$863.83
+08:32:52 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.8366 entry=0.079280 exit=0.079717
+08:33:12 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62023.100000 exit=62286.200000  PnL=+0.3623 USDC (+0.42%)  bal=$983.30
+08:33:12 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.3623 entry=62023.100000 exit=62286.200000
+08:33:41 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $196.66 @ 69.180000  (balance $983.30 -> $786.64)
+08:33:41 [INFO] drift.main: OPEN  SHORT SOL | prob=0.279 entry=69.180000 TP=68.764920 SL=69.387540 size=$196.66
+08:36:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.043% price=69.150000 entry=69.180000
+08:37:11 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $157.33 @ 0.079565  (balance $786.64 -> $629.31)
+08:37:11 [INFO] drift.main: OPEN  LONG DOGE | prob=0.066 entry=0.079565 TP=0.080201 SL=0.079247 size=$157.33
+08:38:03 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.180000 exit=69.020000  PnL=+0.2188 USDC (+0.23%)  bal=$826.19
+08:38:03 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2188 entry=69.180000 exit=69.020000
+08:39:39 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $165.24 @ 69.010000  (balance $826.19 -> $660.95)
+08:39:39 [INFO] drift.main: OPEN  SHORT SOL | prob=0.243 entry=69.010000 TP=68.595940 SL=69.217030 size=$165.24
+08:41:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=4m pnl=-0.327% price=0.079305 entry=0.079565
+08:41:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.304% price=68.800000 entry=69.010000
+08:46:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=9m pnl=-0.276% price=0.079345 entry=0.079565
+08:46:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.304% price=68.800000 entry=69.010000
+08:47:06 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=44.9 < 45 (oversold)
+08:47:06 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $132.19 @ 62207.100000  (balance $660.95 -> $528.76)
+08:47:06 [INFO] drift.main: OPEN  LONG BTC | prob=0.120 entry=62207.100000 TP=62642.549700 SL=61989.375150 size=$132.19
+08:51:33 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62207.100000 exit=62351.500000  PnL=+0.1482 USDC (+0.23%)  bal=$661.10
+08:51:33 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.1482 entry=62207.100000 exit=62351.500000
+08:51:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=14m pnl=-0.042% price=0.079532 entry=0.079565
+08:51:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.014% price=69.020000 entry=69.010000
+08:56:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=19m pnl=-0.109% price=0.079478 entry=0.079565
+08:56:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=-0.043% price=69.040000 entry=69.010000
+09:01:18 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.010000 exit=69.250000  PnL=-0.7729 USDC (-0.35%)  bal=$825.56
+09:01:18 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7729 entry=69.010000 exit=69.250000
+09:01:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=24m pnl=-0.043% price=0.079530 entry=0.079565
+09:03:08 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $165.11 @ 69.200000  (balance $825.56 -> $660.45)
+09:03:08 [INFO] drift.main: OPEN  SHORT SOL | prob=0.213 entry=69.200000 TP=68.784800 SL=69.407600 size=$165.11
+09:06:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=29m pnl=-0.288% price=0.079336 entry=0.079565
+09:06:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.217% price=69.050000 entry=69.200000
+09:09:58 [INFO] drift.main: Restarting — spawning new process then exiting...
+09:10:16 [INFO] drift.main: Drift Bot starting (paper=True)
+09:10:18 [INFO] bybit.dashboard: Dashboard at http://localhost:8080
+09:10:18 [INFO] drift.main: Starting balance: $1000.00 USDC
+09:10:18 [INFO] drift.main: === Discovery cycle starting ===
+09:10:18 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+09:10:18 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+09:10:18 [INFO] drift.main: New symbol: BTC — downloading history...
+ * Serving Flask app 'dashboard_server'
+ * Debug mode: off
+09:10:18 [INFO] drift.history: BTC: cached 10100 bars (7.0 days), skipping download
+09:10:18 [INFO] drift.main: BTC: training ML model on 10100 bars...
+  BTC: LONG  AUC=0.5613 base_wr=10.4%  |  SHORT AUC=0.5843 base_wr=10.2%  n=7070
+09:10:30 [INFO] drift.feed: Feed: subscribed BTC (300 bars pre-loaded)
+09:10:30 [INFO] drift.main: New symbol: ETH — downloading history...
+09:10:30 [INFO] drift.history: ETH: cached 10100 bars (7.0 days), skipping download
+09:10:30 [INFO] drift.main: ETH: training ML model on 10100 bars...
+  ETH: LONG  AUC=0.4939 base_wr=9.1%  |  SHORT AUC=0.5341 base_wr=9.1%  n=7070
+09:10:45 [INFO] drift.feed: Feed: subscribed ETH (300 bars pre-loaded)
+09:10:45 [INFO] drift.main: New symbol: XRP — downloading history...
+09:10:45 [INFO] drift.history: XRP: cached 10100 bars (7.0 days), skipping download
+09:10:45 [INFO] drift.main: XRP: training ML model on 10100 bars...
+  XRP: LONG  AUC=0.5174 base_wr=9.2%  |  SHORT AUC=0.5145 base_wr=10.3%  n=7070
+09:10:57 [INFO] drift.feed: Feed: subscribed XRP (300 bars pre-loaded)
+09:10:57 [INFO] drift.main: New symbol: DOGE — downloading history...
+09:10:57 [INFO] drift.history: DOGE: cached 10100 bars (7.0 days), skipping download
+09:10:58 [INFO] drift.main: DOGE: training ML model on 10100 bars...
+  DOGE: LONG  AUC=0.6759 base_wr=3.4%  |  SHORT AUC=0.5478 base_wr=4.2%  n=7070
+09:11:12 [INFO] drift.feed: Feed: subscribed DOGE (300 bars pre-loaded)
+09:11:12 [INFO] drift.main: New symbol: SOL — downloading history...
+09:11:13 [INFO] drift.history: SOL: cached 10100 bars (7.0 days), skipping download
+09:11:13 [INFO] drift.main: SOL: training ML model on 10100 bars...
+  SOL: LONG  AUC=0.5213 base_wr=19.3%  |  SHORT AUC=0.5353 base_wr=18.5%  n=7070
+09:11:26 [INFO] drift.feed: Feed: subscribed SOL (300 bars pre-loaded)
+09:11:26 [INFO] drift.main: Active watchlist: ['DOGE', 'ETH', 'XRP', 'SOL', 'BTC']
+09:11:26 [INFO] drift.feed: Feed: bar loop (30s) + tick loop (1s) started
+09:11:26 [INFO] drift.main: Live feed started — entering trading loop
+09:11:32 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $200.00 @ 0.079481  (balance $1000.00 -> $800.00)
+09:11:32 [INFO] drift.main: OPEN  LONG DOGE | prob=0.289 entry=0.079481 TP=0.080117 SL=0.079163 size=$200.00
+09:11:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=+0.000% price=0.079481 entry=0.079481
+09:11:37 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $160.00 @ 1659.140000  (balance $800.00 -> $640.00)
+09:11:37 [INFO] drift.main: OPEN  SHORT ETH | prob=0.760 entry=1659.140000 TP=1647.526020 SL=1664.946990 size=$160.00
+09:11:45 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $128.00 @ 69.180000  (balance $640.00 -> $512.00)
+09:11:45 [INFO] drift.main: OPEN  LONG SOL | prob=0.673 entry=69.180000 TP=69.595080 SL=68.972460 size=$128.00
+09:15:02 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1659.140000 exit=1665.810000  PnL=-0.8352 USDC (-0.40%)  bal=$671.16
+09:15:02 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.8352 entry=1659.140000 exit=1665.810000
+09:16:16 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=69.180000 exit=69.360000  PnL=+0.1794 USDC (+0.26%)  bal=$799.34
+09:16:16 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1794 entry=69.180000 exit=69.360000
+09:16:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=+0.231% price=0.079664 entry=0.079481
+09:16:36 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079481 exit=0.079556  PnL=-0.0518 USDC (+0.09%)  bal=$999.29
+09:16:36 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$-0.0518 entry=0.079481 exit=0.079556
+09:16:40 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $199.86 @ 1664.060000  (balance $999.29 -> $799.43)
+09:16:40 [INFO] drift.main: OPEN  SHORT ETH | prob=0.345 entry=1664.060000 TP=1652.411580 SL=1669.884210 size=$199.86
+09:18:08 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $159.89 @ 0.079727  (balance $799.43 -> $639.55)
+09:18:08 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.708 entry=0.079727 TP=0.079089 SL=0.080046 size=$159.89
+09:18:18 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $127.91 @ 69.450000  (balance $639.55 -> $511.64)
+09:18:18 [INFO] drift.main: OPEN  SHORT SOL | prob=0.550 entry=69.450000 TP=69.033300 SL=69.658350 size=$127.91
+09:21:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=-0.069% price=1665.200000 entry=1664.060000
+09:21:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=3m pnl=+0.141% price=0.079614 entry=0.079727
+09:21:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.014% price=69.440000 entry=69.450000
+09:23:52 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1664.060000 exit=1661.520000  PnL=+0.0652 USDC (+0.15%)  bal=$711.56
+09:23:52 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.0652 entry=1664.060000 exit=1661.520000
+09:25:27 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $142.31 @ 1657.080000  (balance $711.56 -> $569.25)
+09:25:27 [INFO] drift.main: OPEN  SHORT ETH | prob=0.194 entry=1657.080000 TP=1645.480440 SL=1662.879780 size=$142.31
+09:26:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=8m pnl=+0.491% price=0.079335 entry=0.079727
+09:26:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=+0.461% price=69.130000 entry=69.450000
+09:26:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=+0.025% price=1656.670000 entry=1657.080000
+09:27:10 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.450000 exit=69.160000  PnL=+0.3806 USDC (+0.42%)  bal=$697.54
+09:27:10 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.3806 entry=69.450000 exit=69.160000
+09:28:47 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.51 @ 69.120000  (balance $697.54 -> $558.03)
+09:28:47 [INFO] drift.main: OPEN  SHORT SOL | prob=0.463 entry=69.120000 TP=68.705280 SL=69.327360 size=$139.51
+09:30:22 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.120000 exit=69.370000  PnL=-0.6720 USDC (-0.36%)  bal=$696.87
+09:30:22 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6720 entry=69.120000 exit=69.370000
+09:31:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=13m pnl=+0.558% price=0.079282 entry=0.079727
+09:31:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.305% price=1662.130000 entry=1657.080000
+09:32:48 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.37 @ 69.100000  (balance $696.87 -> $557.49)
+09:32:48 [INFO] drift.main: OPEN  SHORT SOL | prob=0.431 entry=69.100000 TP=68.685400 SL=69.307300 size=$139.37
+09:34:25 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079727 exit=0.079355  PnL=+0.5528 USDC (+0.47%)  bal=$717.93
+09:34:25 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.5528 entry=0.079727 exit=0.079355
+09:36:13 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1657.080000 exit=1666.170000  PnL=-0.9514 USDC (-0.55%)  bal=$859.29
+09:36:13 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.9514 entry=1657.080000 exit=1666.170000
+09:36:19 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.100000 exit=69.370000  PnL=-0.7118 USDC (-0.39%)  bal=$997.96
+09:36:19 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7118 entry=69.100000 exit=69.370000
+09:36:32 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $199.59 @ 0.079355  (balance $997.96 -> $798.36)
+09:36:32 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.495 entry=0.079355 TP=0.078720 SL=0.079673 size=$199.59
+09:36:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=0m pnl=+0.000% price=0.079355 entry=0.079355
+09:38:17 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $159.67 @ 69.470000  (balance $798.36 -> $638.69)
+09:38:17 [INFO] drift.main: OPEN  SHORT SOL | prob=0.323 entry=69.470000 TP=69.053180 SL=69.678410 size=$159.67
+09:39:43 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $127.74 @ 1663.350000  (balance $638.69 -> $510.95)
+09:39:43 [INFO] drift.main: OPEN  SHORT ETH | prob=0.114 entry=1663.350000 TP=1651.706550 SL=1669.171725 size=$127.74
+09:41:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=-0.005% price=0.079359 entry=0.079355
+09:41:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.374% price=69.210000 entry=69.470000
+09:41:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=+0.115% price=1661.430000 entry=1663.350000
+09:42:43 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.470000 exit=69.250000  PnL=+0.3141 USDC (+0.32%)  bal=$670.94
+09:42:43 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.3141 entry=69.470000 exit=69.250000
+09:44:25 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $134.19 @ 69.270000  (balance $670.94 -> $536.75)
+09:44:25 [INFO] drift.main: OPEN  SHORT SOL | prob=0.313 entry=69.270000 TP=68.854380 SL=69.477810 size=$134.19
+09:46:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=10m pnl=+0.145% price=0.079240 entry=0.079355
+09:46:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=7m pnl=+0.099% price=1661.710000 entry=1663.350000
+09:46:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.101% price=69.200000 entry=69.270000
+09:48:14 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.270000 exit=69.090000  PnL=+0.1877 USDC (+0.26%)  bal=$671.13
+09:48:14 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1877 entry=69.270000 exit=69.090000
+09:48:54 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1663.350000 exit=1661.580000  PnL=-0.0174 USDC (+0.11%)  bal=$798.85
+09:48:54 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$-0.0174 entry=1663.350000 exit=1661.580000
+09:50:24 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079355 exit=0.079227  PnL=+0.0824 USDC (+0.16%)  bal=$998.52
+09:50:24 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.0824 entry=0.079355 exit=0.079227
+09:50:38 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $199.70 @ 1661.880000  (balance $998.52 -> $798.82)
+09:50:38 [INFO] drift.main: OPEN  SHORT ETH | prob=0.156 entry=1661.880000 TP=1650.246840 SL=1667.696580 size=$199.70
+09:50:45 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $159.76 @ 69.200000  (balance $798.82 -> $639.05)
+09:50:45 [INFO] drift.main: OPEN  SHORT SOL | prob=0.298 entry=69.200000 TP=68.784800 SL=69.407600 size=$159.76
+09:51:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.044% price=1662.610000 entry=1661.880000
+09:51:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.101% price=69.270000 entry=69.200000
+09:52:20 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $127.81 @ 0.079261  (balance $639.05 -> $511.24)
+09:52:20 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.252 entry=0.079261 TP=0.078627 SL=0.079578 size=$127.81
+09:56:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=+0.091% price=1660.360000 entry=1661.880000
+09:56:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.116% price=69.120000 entry=69.200000
+09:56:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=4m pnl=+0.286% price=0.079035 entry=0.079261
+09:59:14 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.079261 exit=0.079034  PnL=+0.2133 USDC (+0.29%)  bal=$639.27
+09:59:14 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.2133 entry=0.079261 exit=0.079034
+10:01:11 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $127.85 @ 0.078843  (balance $639.27 -> $511.41)
+10:01:11 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.247 entry=0.078843 TP=0.078212 SL=0.079158 size=$127.85
+10:01:13 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.200000 exit=69.070000  PnL=+0.1084 USDC (+0.19%)  bal=$671.29
+10:01:13 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1084 entry=69.200000 exit=69.070000
+10:01:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=11m pnl=+0.058% price=1660.920000 entry=1661.880000
+10:01:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=0m pnl=+0.000% price=0.078843 entry=0.078843
+10:03:44 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $134.26 @ 69.010000  (balance $671.29 -> $537.03)
+10:03:44 [INFO] drift.main: OPEN  SHORT SOL | prob=0.251 entry=69.010000 TP=68.595940 SL=69.217030 size=$134.26
+10:06:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=16m pnl=+0.309% price=1656.750000 entry=1661.880000
+10:06:32 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=+0.116% price=0.078752 entry=0.078843
+10:06:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.130% price=68.920000 entry=69.010000
+10:07:46 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1661.880000 exit=1656.820000  PnL=+0.3684 USDC (+0.30%)  bal=$737.10
+10:07:46 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.3684 entry=1661.880000 exit=1656.820000
+10:08:05 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.010000 exit=68.850000  PnL=+0.1502 USDC (+0.23%)  bal=$871.51
+10:08:05 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1502 entry=69.010000 exit=68.850000
+10:09:00 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078843 exit=0.078702  PnL=+0.0759 USDC (+0.18%)  bal=$999.44
+10:09:00 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.0759 entry=0.078843 exit=0.078702
+10:10:06 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $199.89 @ 1657.270000  (balance $999.44 -> $799.55)
+10:10:06 [INFO] drift.main: OPEN  SHORT ETH | prob=0.198 entry=1657.270000 TP=1645.669110 SL=1663.070445 size=$199.89
+10:10:13 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $159.91 @ 68.720000  (balance $799.55 -> $639.64)
+10:10:13 [INFO] drift.main: OPEN  SHORT SOL | prob=0.244 entry=68.720000 TP=68.307680 SL=68.926160 size=$159.91
+10:10:55 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $127.93 @ 0.078647  (balance $639.64 -> $511.71)
+10:10:55 [INFO] drift.main: OPEN  LONG DOGE | prob=0.064 entry=0.078647 TP=0.079277 SL=0.078333 size=$127.93
+10:11:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=+0.078% price=1655.980000 entry=1657.270000
+10:11:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.044% price=68.690000 entry=68.720000
+10:11:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=1m pnl=+0.000% price=0.078647 entry=0.078647
+10:16:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=+0.260% price=1652.960000 entry=1657.270000
+10:16:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.102% price=68.650000 entry=68.720000
+10:16:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=6m pnl=+0.003% price=0.078650 entry=0.078647
+10:16:54 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1657.270000 exit=1654.530000  PnL=+0.0906 USDC (+0.17%)  bal=$711.69
+10:16:54 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.0906 entry=1657.270000 exit=1654.530000
+10:19:06 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $142.34 @ 1652.100000  (balance $711.69 -> $569.35)
+10:19:06 [INFO] drift.main: OPEN  SHORT ETH | prob=0.218 entry=1652.100000 TP=1640.535300 SL=1657.882350 size=$142.34
+10:21:32 [INFO] drift.main: HOLD  SOL SHORT | elapsed=11m pnl=+0.000% price=68.720000 entry=68.720000
+10:21:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=11m pnl=-0.003% price=0.078645 entry=0.078647
+10:21:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=-0.128% price=1654.220000 entry=1652.100000
+10:25:53 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.720000 exit=68.560000  PnL=+0.1804 USDC (+0.23%)  bal=$729.44
+10:25:53 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1804 entry=68.720000 exit=68.560000
+10:26:32 [INFO] drift.main: HOLD  DOGE LONG | elapsed=16m pnl=-0.194% price=0.078495 entry=0.078647
+10:26:32 [INFO] drift.main: HOLD  ETH SHORT | elapsed=7m pnl=-0.065% price=1653.170000 entry=1652.100000
+10:27:32 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $145.89 @ 68.670000  (balance $729.44 -> $583.55)
+10:27:32 [INFO] drift.main: OPEN  SHORT SOL | prob=0.263 entry=68.670000 TP=68.257980 SL=68.876010 size=$145.89
+10:31:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=21m pnl=-0.131% price=0.078544 entry=0.078647
+10:31:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=12m pnl=-0.165% price=1654.830000 entry=1652.100000
+10:31:33 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.015% price=68.680000 entry=68.670000
+10:34:20 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1652.100000 exit=1658.160000  PnL=-0.6929 USDC (-0.37%)  bal=$725.20
+10:34:20 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.6929 entry=1652.100000 exit=1658.160000
+10:34:24 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.670000 exit=68.920000  PnL=-0.7062 USDC (-0.36%)  bal=$870.38
+10:34:24 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7062 entry=68.670000 exit=68.920000
+10:36:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=26m pnl=+0.166% price=0.078778 entry=0.078647
+10:37:38 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $174.08 @ 1655.580000  (balance $870.38 -> $696.31)
+10:37:38 [INFO] drift.main: OPEN  SHORT ETH | prob=0.152 entry=1655.580000 TP=1643.990940 SL=1661.374530 size=$174.08
+10:37:44 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.26 @ 68.790000  (balance $696.31 -> $557.04)
+10:37:44 [INFO] drift.main: OPEN  SHORT SOL | prob=0.201 entry=68.790000 TP=68.377260 SL=68.996370 size=$139.26
+10:41:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=31m pnl=+0.015% price=0.078659 entry=0.078647
+10:41:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.098% price=1653.960000 entry=1655.580000
+10:41:33 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.029% price=68.770000 entry=68.790000
+10:42:46 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.790000 exit=68.630000  PnL=+0.1568 USDC (+0.23%)  bal=$696.46
+10:42:46 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1568 entry=68.790000 exit=68.630000
+10:44:27 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.29 @ 68.630000  (balance $696.46 -> $557.17)
+10:44:27 [INFO] drift.main: OPEN  SHORT SOL | prob=0.221 entry=68.630000 TP=68.218220 SL=68.835890 size=$139.29
+10:46:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=36m pnl=-0.105% price=0.078565 entry=0.078647
+10:46:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=+0.170% price=1652.770000 entry=1655.580000
+10:46:33 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.102% price=68.560000 entry=68.630000
+10:48:10 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078647 exit=0.078319  PnL=-0.6882 USDC (-0.42%)  bal=$684.41
+10:48:10 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.6882 entry=0.078647 exit=0.078319
+10:48:25 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1655.580000 exit=1651.030000  PnL=+0.2695 USDC (+0.27%)  bal=$858.76
+10:48:25 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.2695 entry=1655.580000 exit=1651.030000
+10:50:19 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $171.75 @ 0.078402  (balance $858.76 -> $687.01)
+10:50:19 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.192 entry=0.078402 TP=0.077774 SL=0.078715 size=$171.75
+10:50:22 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $137.40 @ 1649.630000  (balance $687.01 -> $549.60)
+10:50:22 [INFO] drift.main: OPEN  SHORT ETH | prob=0.244 entry=1649.630000 TP=1638.082590 SL=1655.403705 size=$137.40
+10:51:05 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.630000 exit=68.410000  PnL=+0.2794 USDC (+0.32%)  bal=$689.18
+10:51:05 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.2794 entry=68.630000 exit=68.410000
+10:51:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=1m pnl=+0.044% price=0.078367 entry=0.078402
+10:51:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.132% price=1651.810000 entry=1649.630000
+10:52:45 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $137.84 @ 68.490000  (balance $689.18 -> $551.34)
+10:52:45 [INFO] drift.main: OPEN  SHORT SOL | prob=0.201 entry=68.490000 TP=68.079060 SL=68.695470 size=$137.84
+10:56:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=6m pnl=-0.139% price=0.078511 entry=0.078402
+10:56:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.269% price=1654.060000 entry=1649.630000
+10:56:33 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.146% price=68.590000 entry=68.490000
+10:57:49 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.490000 exit=68.710000  PnL=-0.6081 USDC (-0.32%)  bal=$688.57
+10:57:49 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6081 entry=68.490000 exit=68.710000
+10:57:56 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1649.630000 exit=1655.880000  PnL=-0.6855 USDC (-0.38%)  bal=$825.28
+10:57:56 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.6855 entry=1649.630000 exit=1655.880000
+11:00:05 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $165.06 @ 1657.320000  (balance $825.28 -> $660.23)
+11:00:05 [INFO] drift.main: OPEN  SHORT ETH | prob=0.150 entry=1657.320000 TP=1645.718760 SL=1663.120620 size=$165.06
+11:01:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=11m pnl=-0.370% price=0.078692 entry=0.078402
+11:01:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.095% price=1658.900000 entry=1657.320000
+11:01:55 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078402 exit=0.078746  PnL=-0.9601 USDC (-0.44%)  bal=$831.02
+11:01:55 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.9601 entry=0.078402 exit=0.078746
+11:03:34 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $166.20 @ 0.078691  (balance $831.02 -> $664.81)
+11:03:34 [INFO] drift.main: OPEN  LONG DOGE | prob=0.085 entry=0.078691 TP=0.079321 SL=0.078377 size=$166.20
+11:06:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.041% price=1658.000000 entry=1657.320000
+11:06:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=+0.119% price=0.078785 entry=0.078691
+11:07:22 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=26.1 trend=-0.29%
+11:07:22 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $132.96 @ 62553.000000  (balance $664.81 -> $531.85)
+11:07:22 [INFO] drift.main: OPEN  LONG BTC | prob=0.207 entry=62553.000000 TP=62990.871000 SL=62334.064500 size=$132.96
+11:07:37 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1657.320000 exit=1664.620000  PnL=-0.9251 USDC (-0.44%)  bal=$695.98
+11:07:37 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.9251 entry=1657.320000 exit=1664.620000
+11:11:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=8m pnl=+0.699% price=0.079242 entry=0.078691
+11:11:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=4m pnl=+0.252% price=62710.900000 entry=62553.000000
+11:12:01 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62553.000000 exit=62656.800000  PnL=+0.0611 USDC (+0.17%)  bal=$829.01
+11:12:01 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.0611 entry=62553.000000 exit=62656.800000
+11:12:16 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078691 exit=0.079134  PnL=+0.7352 USDC (+0.56%)  bal=$995.95
+11:12:16 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.7352 entry=0.078691 exit=0.079134
+11:14:01 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $199.19 @ 0.079151  (balance $995.95 -> $796.76)
+11:14:01 [INFO] drift.main: OPEN  LONG DOGE | prob=0.087 entry=0.079151 TP=0.079785 SL=0.078835 size=$199.19
+11:14:13 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=24.1 trend=-0.20%
+11:14:13 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $159.35 @ 62629.200000  (balance $796.76 -> $637.41)
+11:14:13 [INFO] drift.main: OPEN  LONG BTC | prob=0.181 entry=62629.200000 TP=63067.604400 SL=62409.997800 size=$159.35
+11:16:11 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $127.48 @ 1663.290000  (balance $637.41 -> $509.92)
+11:16:11 [INFO] drift.main: OPEN  SHORT ETH | prob=0.112 entry=1663.290000 TP=1651.646970 SL=1669.111515 size=$127.48
+11:16:17 [INFO] drift.executor: [PAPER] OPEN LONG SOL: $101.98 @ 69.080000  (balance $509.92 -> $407.94)
+11:16:17 [INFO] drift.main: OPEN  LONG SOL | prob=0.221 entry=69.080000 TP=69.494480 SL=68.872760 size=$101.98
+11:16:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=-0.194% price=0.078997 entry=0.079151
+11:16:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=-0.042% price=62602.800000 entry=62629.200000
+11:16:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.026% price=1662.860000 entry=1663.290000
+11:16:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=0m pnl=+0.000% price=69.080000 entry=69.080000
+11:21:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=8m pnl=-0.232% price=0.078968 entry=0.079151
+11:21:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=-0.149% price=62535.700000 entry=62629.200000
+11:21:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=+0.160% price=1660.630000 entry=1663.290000
+11:21:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=5m pnl=-0.174% price=68.960000 entry=69.080000
+11:26:33 [INFO] drift.main: HOLD  DOGE LONG | elapsed=13m pnl=-0.363% price=0.078864 entry=0.079151
+11:26:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=-0.166% price=62525.000000 entry=62629.200000
+11:26:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=+0.178% price=1660.330000 entry=1663.290000
+11:26:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=10m pnl=-0.116% price=69.000000 entry=69.080000
+11:27:14 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.079151 exit=0.078819  PnL=-1.0743 USDC (-0.42%)  bal=$606.05
+11:27:14 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-1.0743 entry=0.079151 exit=0.078819
+11:29:06 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1663.290000 exit=1660.820000  PnL=+0.0363 USDC (+0.15%)  bal=$733.57
+11:29:06 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.0363 entry=1663.290000 exit=1660.820000
+11:29:23 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $146.71 @ 0.078867  (balance $733.57 -> $586.86)
+11:29:23 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.098 entry=0.078867 TP=0.078236 SL=0.079183 size=$146.71
+11:31:08 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $117.37 @ 1659.440000  (balance $586.86 -> $469.49)
+11:31:08 [INFO] drift.main: OPEN  SHORT ETH | prob=0.177 entry=1659.440000 TP=1647.823920 SL=1665.248040 size=$117.37
+11:31:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=-0.189% price=62510.800000 entry=62629.200000
+11:31:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=15m pnl=-0.101% price=69.010000 entry=69.080000
+11:31:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=+0.002% price=0.078866 entry=0.078867
+11:31:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.000% price=1659.440000 entry=1659.440000
+11:36:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=-0.154% price=62532.500000 entry=62629.200000
+11:36:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=20m pnl=-0.116% price=69.000000 entry=69.080000
+11:36:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.083% price=0.078932 entry=0.078867
+11:36:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=5m pnl=-0.008% price=1659.580000 entry=1659.440000
+11:41:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=-0.163% price=62527.200000 entry=62629.200000
+11:41:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=25m pnl=-0.188% price=68.950000 entry=69.080000
+11:41:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=-0.192% price=0.079019 entry=0.078867
+11:41:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=10m pnl=-0.001% price=1659.460000 entry=1659.440000
+11:46:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=32m pnl=-0.144% price=62539.300000 entry=62629.200000
+11:46:33 [INFO] drift.main: HOLD  SOL LONG | elapsed=30m pnl=-0.159% price=68.970000 entry=69.080000
+11:46:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=-0.161% price=0.078994 entry=0.078867
+11:46:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=15m pnl=-0.047% price=1660.220000 entry=1659.440000
+11:50:24 [INFO] drift.executor: [PAPER] CLOSE LONG SOL: entry=69.080000 exit=68.820000  PnL=-0.5062 USDC (-0.38%)  bal=$570.96
+11:50:24 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5062 entry=69.080000 exit=68.820000
+11:51:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=37m pnl=-0.286% price=62450.200000 entry=62629.200000
+11:51:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=+0.119% price=0.078773 entry=0.078867
+11:51:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=20m pnl=+0.061% price=1658.420000 entry=1659.440000
+11:53:17 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $114.19 @ 68.850000  (balance $570.96 -> $456.77)
+11:53:17 [INFO] drift.main: OPEN  SHORT SOL | prob=0.205 entry=68.850000 TP=68.436900 SL=69.056550 size=$114.19
+11:56:33 [INFO] drift.main: HOLD  BTC LONG | elapsed=42m pnl=-0.325% price=62425.900000 entry=62629.200000
+11:56:33 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=27m pnl=+0.068% price=0.078813 entry=0.078867
+11:56:33 [INFO] drift.main: HOLD  ETH SHORT | elapsed=25m pnl=+0.078% price=1658.150000 entry=1659.440000
+11:56:33 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.044% price=68.820000 entry=68.850000
+12:01:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=47m pnl=-0.275% price=62456.800000 entry=62629.200000
+12:01:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=32m pnl=+0.135% price=0.078761 entry=0.078867
+12:01:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=30m pnl=+0.196% price=1656.180000 entry=1659.440000
+12:01:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=+0.131% price=68.760000 entry=68.850000
+12:04:09 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62629.200000 exit=62399.300000  PnL=-0.7762 USDC (-0.37%)  bal=$615.35
+12:04:09 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.7762 entry=62629.200000 exit=62399.300000
+12:05:24 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.850000 exit=68.750000  PnL=+0.0288 USDC (+0.15%)  bal=$729.57
+12:05:24 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.0288 entry=68.850000 exit=68.750000
+12:06:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=37m pnl=+0.296% price=0.078634 entry=0.078867
+12:06:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=35m pnl=+0.268% price=1655.000000 entry=1659.440000
+12:07:20 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $145.91 @ 68.640000  (balance $729.57 -> $583.65)
+12:07:20 [INFO] drift.main: OPEN  SHORT SOL | prob=0.243 entry=68.640000 TP=68.228160 SL=68.845920 size=$145.91
+12:08:35 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1659.440000 exit=1655.450000  PnL=+0.1414 USDC (+0.24%)  bal=$701.17
+12:08:35 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.1414 entry=1659.440000 exit=1655.450000
+12:10:11 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $140.23 @ 1656.360000  (balance $701.17 -> $560.93)
+12:10:11 [INFO] drift.main: OPEN  SHORT ETH | prob=0.200 entry=1656.360000 TP=1644.765480 SL=1662.157260 size=$140.23
+12:11:05 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=20.2 trend=-0.26%
+12:11:05 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $112.19 @ 62428.200000  (balance $560.93 -> $448.75)
+12:11:05 [INFO] drift.main: OPEN  LONG BTC | prob=0.129 entry=62428.200000 TP=62865.197400 SL=62209.701300 size=$112.19
+12:11:26 [INFO] drift.main: === Discovery cycle starting ===
+12:11:26 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+12:11:26 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+12:11:26 [INFO] drift.main: Active watchlist: ['DOGE', 'ETH', 'XRP', 'SOL', 'BTC']
+12:11:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=42m pnl=+0.250% price=0.078670 entry=0.078867
+12:11:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.102% price=68.710000 entry=68.640000
+12:11:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.118% price=1658.320000 entry=1656.360000
+12:11:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.035% price=62450.000000 entry=62428.200000
+12:12:10 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078867 exit=0.078699  PnL=+0.1376 USDC (+0.21%)  bal=$595.60
+12:12:10 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.1376 entry=0.078867 exit=0.078699
+12:14:33 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $119.12 @ 0.078647  (balance $595.60 -> $476.48)
+12:14:33 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.147 entry=0.078647 TP=0.078018 SL=0.078962 size=$119.12
+12:16:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.219% price=68.790000 entry=68.640000
+12:16:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.073% price=1657.570000 entry=1656.360000
+12:16:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=+0.037% price=62451.400000 entry=62428.200000
+12:16:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=+0.032% price=0.078623 entry=0.078647
+12:19:06 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.640000 exit=68.860000  PnL=-0.6428 USDC (-0.32%)  bal=$621.75
+12:19:06 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6428 entry=68.640000 exit=68.860000
+12:21:16 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $124.35 @ 68.940000  (balance $621.75 -> $497.40)
+12:21:16 [INFO] drift.main: OPEN  SHORT SOL | prob=0.216 entry=68.940000 TP=68.526360 SL=69.146820 size=$124.35
+12:21:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=11m pnl=-0.114% price=1658.250000 entry=1656.360000
+12:21:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=+0.136% price=62513.400000 entry=62428.200000
+12:21:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.250% price=0.078844 entry=0.078647
+12:21:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=-0.015% price=68.950000 entry=68.940000
+12:26:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=16m pnl=-0.219% price=1659.990000 entry=1656.360000
+12:26:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=15m pnl=+0.211% price=62560.000000 entry=62428.200000
+12:26:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=-0.272% price=0.078862 entry=0.078647
+12:26:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=-0.102% price=69.010000 entry=68.940000
+12:31:05 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62428.200000 exit=62521.300000  PnL=+0.0327 USDC (+0.15%)  bal=$609.62
+12:31:05 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.0327 entry=62428.200000 exit=62521.300000
+12:31:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=21m pnl=-0.200% price=1659.670000 entry=1656.360000
+12:31:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=-0.367% price=0.078936 entry=0.078647
+12:31:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.102% price=68.870000 entry=68.940000
+12:33:04 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=19.5 trend=-0.16%
+12:33:04 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $121.92 @ 62468.100000  (balance $609.62 -> $487.70)
+12:33:04 [INFO] drift.main: OPEN  LONG BTC | prob=0.160 entry=62468.100000 TP=62905.376700 SL=62249.461650 size=$121.92
+12:36:29 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1656.360000 exit=1662.880000  PnL=-0.7203 USDC (-0.39%)  bal=$627.21
+12:36:29 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.7203 entry=1656.360000 exit=1662.880000
+12:36:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=-0.373% price=0.078941 entry=0.078647
+12:36:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=-0.218% price=69.090000 entry=68.940000
+12:36:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=+0.205% price=62596.100000 entry=62468.100000
+12:37:16 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078647 exit=0.078997  PnL=-0.6718 USDC (-0.44%)  bal=$745.66
+12:37:16 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.6718 entry=0.078647 exit=0.078997
+12:38:07 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $149.13 @ 1660.880000  (balance $745.66 -> $596.53)
+12:38:07 [INFO] drift.main: OPEN  SHORT ETH | prob=0.111 entry=1660.880000 TP=1649.253840 SL=1666.693080 size=$149.13
+12:39:29 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $119.31 @ 0.078873  (balance $596.53 -> $477.22)
+12:39:29 [INFO] drift.main: OPEN  LONG DOGE | prob=0.076 entry=0.078873 TP=0.079504 SL=0.078558 size=$119.31
+12:41:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=+0.189% price=68.810000 entry=68.940000
+12:41:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=+0.005% price=62471.400000 entry=62468.100000
+12:41:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=+0.156% price=1658.290000 entry=1660.880000
+12:41:34 [INFO] drift.main: HOLD  DOGE LONG | elapsed=2m pnl=-0.050% price=0.078834 entry=0.078873
+12:46:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=25m pnl=+0.160% price=68.830000 entry=68.940000
+12:46:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=-0.004% price=62465.900000 entry=62468.100000
+12:46:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=+0.176% price=1657.950000 entry=1660.880000
+12:46:34 [INFO] drift.main: HOLD  DOGE LONG | elapsed=7m pnl=-0.142% price=0.078762 entry=0.078873
+12:48:35 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.940000 exit=68.830000  PnL=+0.0492 USDC (+0.16%)  bal=$601.62
+12:48:35 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.0492 entry=68.940000 exit=68.830000
+12:50:13 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $120.32 @ 68.770000  (balance $601.62 -> $481.30)
+12:50:13 [INFO] drift.main: OPEN  SHORT SOL | prob=0.234 entry=68.770000 TP=68.357380 SL=68.976310 size=$120.32
+12:51:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=18m pnl=-0.093% price=62410.300000 entry=62468.100000
+12:51:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=13m pnl=+0.240% price=1656.900000 entry=1660.880000
+12:51:34 [INFO] drift.main: HOLD  DOGE LONG | elapsed=12m pnl=-0.284% price=0.078650 entry=0.078873
+12:51:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.000% price=68.770000 entry=68.770000
+12:53:39 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078873 exit=0.078555  PnL=-0.6248 USDC (-0.40%)  bal=$599.98
+12:53:39 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.6248 entry=0.078873 exit=0.078555
+12:55:14 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.770000 exit=68.640000  PnL=+0.0831 USDC (+0.19%)  bal=$720.38
+12:55:14 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.0831 entry=68.770000 exit=68.640000
+12:56:32 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $144.08 @ 0.078442  (balance $720.38 -> $576.31)
+12:56:32 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.143 entry=0.078442 TP=0.077814 SL=0.078756 size=$144.08
+12:56:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=23m pnl=-0.318% price=62269.400000 entry=62468.100000
+12:56:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=18m pnl=+0.456% price=1653.310000 entry=1660.880000
+12:56:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=0m pnl=+0.000% price=0.078442 entry=0.078442
+12:57:04 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1660.880000 exit=1654.550000  PnL=+0.3894 USDC (+0.38%)  bal=$725.83
+12:57:04 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.3894 entry=1660.880000 exit=1654.550000
+12:57:25 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $145.17 @ 68.700000  (balance $725.83 -> $580.66)
+12:57:25 [INFO] drift.main: OPEN  SHORT SOL | prob=0.229 entry=68.700000 TP=68.287800 SL=68.906100 size=$145.17
+12:59:29 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $116.13 @ 1654.940000  (balance $580.66 -> $464.53)
+12:59:29 [INFO] drift.main: OPEN  SHORT ETH | prob=0.169 entry=1654.940000 TP=1643.355420 SL=1660.732290 size=$116.13
+13:01:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=28m pnl=-0.171% price=62361.500000 entry=62468.100000
+13:01:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=5m pnl=-0.145% price=0.078555 entry=0.078442
+13:01:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.146% price=68.800000 entry=68.700000
+13:01:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=-0.160% price=1657.580000 entry=1654.940000
+13:06:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=33m pnl=-0.257% price=62307.800000 entry=62468.100000
+13:06:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=10m pnl=-0.053% price=0.078483 entry=0.078442
+13:06:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.102% price=68.770000 entry=68.700000
+13:06:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=7m pnl=-0.088% price=1656.390000 entry=1654.940000
+13:07:25 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62468.100000 exit=62246.100000  PnL=-0.5796 USDC (-0.36%)  bal=$585.87
+13:07:25 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.5796 entry=62468.100000 exit=62246.100000
+13:11:07 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=22.3 trend=-0.27%
+13:11:07 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $117.17 @ 62297.400000  (balance $585.87 -> $468.70)
+13:11:07 [INFO] drift.main: OPEN  LONG BTC | prob=0.126 entry=62297.400000 TP=62733.481800 SL=62079.359100 size=$117.17
+13:11:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=15m pnl=-0.182% price=0.078585 entry=0.078442
+13:11:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=-0.247% price=68.870000 entry=68.700000
+13:11:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=12m pnl=-0.059% price=1655.910000 entry=1654.940000
+13:11:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=0m pnl=+0.004% price=62299.800000 entry=62297.400000
+13:16:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=20m pnl=-0.209% price=0.078606 entry=0.078442
+13:16:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=-0.087% price=68.760000 entry=68.700000
+13:16:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=17m pnl=-0.050% price=1655.760000 entry=1654.940000
+13:16:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=5m pnl=-0.041% price=62271.700000 entry=62297.400000
+13:21:34 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=25m pnl=-0.257% price=0.078643 entry=0.078442
+13:21:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=-0.131% price=68.790000 entry=68.700000
+13:21:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=22m pnl=-0.058% price=1655.900000 entry=1654.940000
+13:21:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=10m pnl=-0.025% price=62281.900000 entry=62297.400000
+13:23:06 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.700000 exit=68.930000  PnL=-0.6602 USDC (-0.33%)  bal=$613.20
+13:23:06 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6602 entry=68.700000 exit=68.930000
+13:23:10 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078442 exit=0.078781  PnL=-0.7966 USDC (-0.43%)  bal=$756.48
+13:23:10 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.7966 entry=0.078442 exit=0.078781
+13:25:02 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $151.30 @ 68.930000  (balance $756.48 -> $605.19)
+13:25:02 [INFO] drift.main: OPEN  SHORT SOL | prob=0.203 entry=68.930000 TP=68.516420 SL=69.136790 size=$151.30
+13:25:44 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $121.04 @ 0.078777  (balance $605.19 -> $484.15)
+13:25:44 [INFO] drift.main: OPEN  LONG DOGE | prob=0.077 entry=0.078777 TP=0.079407 SL=0.078462 size=$121.04
+13:26:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=27m pnl=-0.123% price=1656.980000 entry=1654.940000
+13:26:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=15m pnl=+0.000% price=62297.400000 entry=62297.400000
+13:26:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.015% price=68.920000 entry=68.930000
+13:26:35 [INFO] drift.main: HOLD  DOGE LONG | elapsed=1m pnl=+0.000% price=0.078777 entry=0.078777
+13:31:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=32m pnl=+0.065% price=1653.860000 entry=1654.940000
+13:31:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=20m pnl=-0.109% price=62229.300000 entry=62297.400000
+13:31:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.189% price=68.800000 entry=68.930000
+13:31:34 [INFO] drift.main: HOLD  DOGE LONG | elapsed=6m pnl=-0.225% price=0.078600 entry=0.078777
+13:36:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=37m pnl=+0.125% price=1652.870000 entry=1654.940000
+13:36:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=25m pnl=-0.139% price=62211.000000 entry=62297.400000
+13:36:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=+0.203% price=68.790000 entry=68.930000
+13:36:34 [INFO] drift.main: HOLD  DOGE LONG | elapsed=11m pnl=-0.307% price=0.078535 entry=0.078777
+13:37:11 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.930000 exit=68.820000  PnL=+0.0599 USDC (+0.16%)  bal=$635.51
+13:37:11 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.0599 entry=68.930000 exit=68.820000
+13:39:37 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $127.10 @ 68.750000  (balance $635.51 -> $508.41)
+13:39:37 [INFO] drift.main: OPEN  SHORT SOL | prob=0.236 entry=68.750000 TP=68.337500 SL=68.956250 size=$127.10
+13:40:35 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078777 exit=0.078450  PnL=-0.6478 USDC (-0.42%)  bal=$628.79
+13:40:35 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.6478 entry=0.078777 exit=0.078450
+13:41:34 [INFO] drift.main: HOLD  ETH SHORT | elapsed=42m pnl=+0.243% price=1650.920000 entry=1654.940000
+13:41:34 [INFO] drift.main: HOLD  BTC LONG | elapsed=30m pnl=-0.243% price=62145.900000 entry=62297.400000
+13:41:34 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.044% price=68.720000 entry=68.750000
+13:42:19 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $125.76 @ 0.078405  (balance $628.79 -> $503.04)
+13:42:19 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.110 entry=0.078405 TP=0.077778 SL=0.078718 size=$125.76
+13:43:57 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62297.400000 exit=62054.200000  PnL=-0.5980 USDC (-0.39%)  bal=$619.61
+13:43:57 [INFO] drift.main: CLOSE BTC | reason=SL pnl=$-0.5980 entry=62297.400000 exit=62054.200000
+13:45:50 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1654.940000 exit=1649.580000  PnL=+0.2368 USDC (+0.32%)  bal=$735.98
+13:45:50 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.2368 entry=1654.940000 exit=1649.580000
+13:46:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.058% price=68.710000 entry=68.750000
+13:46:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=4m pnl=+0.020% price=0.078390 entry=0.078405
+13:47:21 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $147.20 @ 1648.140000  (balance $735.98 -> $588.79)
+13:47:21 [INFO] drift.main: OPEN  SHORT ETH | prob=0.190 entry=1648.140000 TP=1636.603020 SL=1653.908490 size=$147.20
+13:51:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.044% price=68.780000 entry=68.750000
+13:51:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=9m pnl=-0.182% price=0.078548 entry=0.078405
+13:51:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=-0.234% price=1652.000000 entry=1648.140000
+13:53:14 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1648.140000 exit=1654.070000  PnL=-0.7062 USDC (-0.36%)  bal=$735.28
+13:53:14 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.7062 entry=1648.140000 exit=1654.070000
+13:53:31 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=42.7 trend=-0.25%
+13:53:31 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $147.06 @ 62168.500000  (balance $735.28 -> $588.22)
+13:53:31 [INFO] drift.main: OPEN  LONG BTC | prob=0.112 entry=62168.500000 TP=62603.679500 SL=61950.910250 size=$147.06
+13:56:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=-0.102% price=68.820000 entry=68.750000
+13:56:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=14m pnl=-0.130% price=0.078507 entry=0.078405
+13:56:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=-0.001% price=62167.600000 entry=62168.500000
+14:01:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=22m pnl=-0.044% price=68.780000 entry=68.750000
+14:01:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=19m pnl=-0.117% price=0.078496 entry=0.078405
+14:01:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=-0.007% price=62164.100000 entry=62168.500000
+14:05:33 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.750000 exit=68.970000  PnL=-0.5592 USDC (-0.32%)  bal=$714.76
+14:05:33 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5592 entry=68.750000 exit=68.970000
+14:06:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=24m pnl=-0.289% price=0.078631 entry=0.078405
+14:06:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=+0.220% price=62305.300000 entry=62168.500000
+14:06:42 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62168.500000 exit=62290.400000  PnL=+0.1119 USDC (+0.20%)  bal=$861.93
+14:06:42 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.1119 entry=62168.500000 exit=62290.400000
+14:07:22 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $172.39 @ 68.900000  (balance $861.93 -> $689.54)
+14:07:22 [INFO] drift.main: OPEN  SHORT SOL | prob=0.223 entry=68.900000 TP=68.486600 SL=69.106700 size=$172.39
+14:09:32 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=43.2 trend=-0.06%
+14:09:32 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $137.91 @ 62267.200000  (balance $689.54 -> $551.63)
+14:09:32 [INFO] drift.main: OPEN  LONG BTC | prob=0.125 entry=62267.200000 TP=62703.070400 SL=62049.264800 size=$137.91
+14:11:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=29m pnl=-0.154% price=0.078525 entry=0.078405
+14:11:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=+0.087% price=68.840000 entry=68.900000
+14:11:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=2m pnl=+0.000% price=62267.200000 entry=62267.200000
+14:16:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=34m pnl=-0.154% price=0.078525 entry=0.078405
+14:16:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=+0.145% price=68.800000 entry=68.900000
+14:16:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=7m pnl=-0.017% price=62256.500000 entry=62267.200000
+14:21:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=39m pnl=+0.126% price=0.078306 entry=0.078405
+14:21:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=+0.276% price=68.710000 entry=68.900000
+14:21:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=12m pnl=-0.143% price=62178.200000 entry=62267.200000
+14:22:18 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.900000 exit=68.750000  PnL=+0.1684 USDC (+0.22%)  bal=$724.19
+14:22:18 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.1684 entry=68.900000 exit=68.750000
+14:22:39 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $144.84 @ 1655.050000  (balance $724.19 -> $579.35)
+14:22:39 [INFO] drift.main: OPEN  SHORT ETH | prob=0.120 entry=1655.050000 TP=1643.464650 SL=1660.842675 size=$144.84
+14:24:11 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $115.87 @ 68.800000  (balance $579.35 -> $463.48)
+14:24:11 [INFO] drift.main: OPEN  SHORT SOL | prob=0.249 entry=68.800000 TP=68.387200 SL=69.006400 size=$115.87
+14:26:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=44m pnl=+0.067% price=0.078352 entry=0.078405
+14:26:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=17m pnl=+0.036% price=62289.600000 entry=62267.200000
+14:26:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=-0.101% price=1656.720000 entry=1655.050000
+14:26:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=+0.029% price=68.780000 entry=68.800000
+14:27:19 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078405 exit=0.078420  PnL=-0.1758 USDC (-0.02%)  bal=$589.06
+14:27:19 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.1758 entry=0.078405 exit=0.078420
+14:28:50 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $117.81 @ 0.078363  (balance $589.06 -> $471.25)
+14:28:50 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.095 entry=0.078363 TP=0.077736 SL=0.078677 size=$117.81
+14:31:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=22m pnl=+0.147% price=62358.600000 entry=62267.200000
+14:31:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=-0.291% price=1659.870000 entry=1655.050000
+14:31:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=-0.044% price=68.830000 entry=68.800000
+14:31:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=3m pnl=-0.111% price=0.078451 entry=0.078363
+14:36:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=27m pnl=+0.111% price=62336.200000 entry=62267.200000
+14:36:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=-0.276% price=1659.610000 entry=1655.050000
+14:36:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.102% price=68.870000 entry=68.800000
+14:36:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=8m pnl=-0.035% price=0.078391 entry=0.078363
+14:41:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=32m pnl=-0.015% price=62257.700000 entry=62267.200000
+14:41:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=19m pnl=-0.120% price=1657.040000 entry=1655.050000
+14:41:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=+0.116% price=68.720000 entry=68.800000
+14:41:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=13m pnl=+0.100% price=0.078285 entry=0.078363
+14:46:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=37m pnl=-0.083% price=62215.400000 entry=62267.200000
+14:46:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=24m pnl=-0.032% price=1655.580000 entry=1655.050000
+14:46:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=22m pnl=+0.203% price=68.660000 entry=68.800000
+14:46:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=18m pnl=+0.122% price=0.078268 entry=0.078363
+14:51:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=42m pnl=-0.010% price=62261.200000 entry=62267.200000
+14:51:35 [INFO] drift.main: HOLD  ETH SHORT | elapsed=29m pnl=-0.117% price=1656.980000 entry=1655.050000
+14:51:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=27m pnl=+0.015% price=68.790000 entry=68.800000
+14:51:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=23m pnl=+0.019% price=0.078349 entry=0.078363
+14:54:40 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1655.050000 exit=1661.000000  PnL=-0.6945 USDC (-0.36%)  bal=$615.39
+14:54:40 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.6945 entry=1655.050000 exit=1661.000000
+14:56:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=47m pnl=+0.031% price=62286.300000 entry=62267.200000
+14:56:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=32m pnl=-0.058% price=68.840000 entry=68.800000
+14:56:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=28m pnl=-0.087% price=0.078431 entry=0.078363
+15:01:35 [INFO] drift.main: HOLD  BTC LONG | elapsed=52m pnl=+0.273% price=62437.500000 entry=62267.200000
+15:01:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=37m pnl=-0.218% price=68.950000 entry=68.800000
+15:01:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=33m pnl=-0.300% price=0.078599 entry=0.078363
+15:05:16 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62267.200000 exit=62373.800000  PnL=+0.0706 USDC (+0.17%)  bal=$753.37
+15:05:16 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.0706 entry=62267.200000 exit=62373.800000
+15:06:35 [INFO] drift.main: HOLD  SOL SHORT | elapsed=42m pnl=-0.073% price=68.850000 entry=68.800000
+15:06:35 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=38m pnl=-0.274% price=0.078578 entry=0.078363
+15:09:11 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.800000 exit=68.930000  PnL=-0.3580 USDC (-0.19%)  bal=$868.89
+15:09:11 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.3580 entry=68.800000 exit=68.930000
+15:11:12 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078363 exit=0.078695  PnL=-0.6399 USDC (-0.42%)  bal=$986.06
+15:11:12 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.6399 entry=0.078363 exit=0.078695
+15:11:26 [INFO] drift.main: === Discovery cycle starting ===
+15:11:26 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+15:11:26 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+15:11:26 [INFO] drift.main: Active watchlist: ['DOGE', 'ETH', 'XRP', 'SOL', 'BTC']
+15:11:38 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $197.21 @ 68.950000  (balance $986.06 -> $788.85)
+15:11:38 [INFO] drift.main: OPEN  SHORT SOL | prob=0.221 entry=68.950000 TP=68.536300 SL=69.156850 size=$197.21
+15:11:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=68.950000 entry=68.950000
+15:13:36 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $157.77 @ 0.078677  (balance $788.85 -> $631.08)
+15:13:36 [INFO] drift.main: OPEN  LONG DOGE | prob=0.079 entry=0.078677 TP=0.079306 SL=0.078362 size=$157.77
+15:16:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.073% price=68.900000 entry=68.950000
+15:16:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=3m pnl=-0.021% price=0.078661 entry=0.078677
+15:21:38 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.116% price=68.870000 entry=68.950000
+15:21:38 [INFO] drift.main: HOLD  DOGE LONG | elapsed=8m pnl=+0.017% price=0.078690 entry=0.078677
+15:26:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=+0.102% price=68.880000 entry=68.950000
+15:26:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=13m pnl=-0.206% price=0.078515 entry=0.078677
+15:31:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=+0.073% price=68.900000 entry=68.950000
+15:31:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=18m pnl=-0.129% price=0.078575 entry=0.078677
+15:36:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=25m pnl=+0.131% price=68.860000 entry=68.950000
+15:36:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=23m pnl=-0.213% price=0.078509 entry=0.078677
+15:41:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=30m pnl=+0.087% price=68.890000 entry=68.950000
+15:41:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=28m pnl=-0.228% price=0.078498 entry=0.078677
+15:42:42 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $126.22 @ 1661.280000  (balance $631.08 -> $504.86)
+15:42:42 [INFO] drift.main: OPEN  SHORT ETH | prob=0.131 entry=1661.280000 TP=1649.651040 SL=1667.094480 size=$126.22
+15:46:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=35m pnl=+0.131% price=68.860000 entry=68.950000
+15:46:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=33m pnl=-0.265% price=0.078469 entry=0.078677
+15:46:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=4m pnl=+0.029% price=1660.800000 entry=1661.280000
+15:51:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=40m pnl=+0.087% price=68.890000 entry=68.950000
+15:51:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=38m pnl=-0.323% price=0.078423 entry=0.078677
+15:51:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=9m pnl=-0.013% price=1661.500000 entry=1661.280000
+15:52:17 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=44.1 trend=+0.02%
+15:52:17 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $100.97 @ 62356.300000  (balance $504.86 -> $403.89)
+15:52:17 [INFO] drift.main: OPEN  LONG BTC | prob=0.110 entry=62356.300000 TP=62792.794100 SL=62138.052950 size=$100.97
+15:52:49 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078677 exit=0.078358  PnL=-0.8296 USDC (-0.41%)  bal=$560.83
+15:52:49 [INFO] drift.main: CLOSE DOGE | reason=SL pnl=$-0.8296 entry=0.078677 exit=0.078358
+15:54:33 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $112.17 @ 0.078307  (balance $560.83 -> $448.66)
+15:54:33 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.101 entry=0.078307 TP=0.077681 SL=0.078621 size=$112.17
+15:56:23 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.950000 exit=68.870000  PnL=-0.0078 USDC (+0.12%)  bal=$645.87
+15:56:23 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$-0.0078 entry=68.950000 exit=68.870000
+15:56:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=14m pnl=+0.007% price=1661.170000 entry=1661.280000
+15:56:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=4m pnl=-0.006% price=62352.400000 entry=62356.300000
+15:56:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=2m pnl=-0.046% price=0.078343 entry=0.078307
+15:58:17 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $129.17 @ 68.890000  (balance $645.87 -> $516.69)
+15:58:17 [INFO] drift.main: OPEN  SHORT SOL | prob=0.256 entry=68.890000 TP=68.476660 SL=69.096670 size=$129.17
+16:01:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=19m pnl=-0.026% price=1661.720000 entry=1661.280000
+16:01:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=9m pnl=+0.099% price=62418.000000 entry=62356.300000
+16:01:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=7m pnl=-0.163% price=0.078435 entry=0.078307
+16:01:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=-0.015% price=68.900000 entry=68.890000
+16:06:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=24m pnl=-0.158% price=1663.900000 entry=1661.280000
+16:06:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=14m pnl=+0.241% price=62506.300000 entry=62356.300000
+16:06:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=12m pnl=-0.241% price=0.078496 entry=0.078307
+16:06:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.218% price=69.040000 entry=68.890000
+16:08:49 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62356.300000 exit=62454.900000  PnL=+0.0385 USDC (+0.16%)  bal=$617.71
+16:08:49 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.0385 entry=62356.300000 exit=62454.900000
+16:09:58 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=68.890000 exit=69.120000  PnL=-0.5863 USDC (-0.33%)  bal=$746.29
+16:09:58 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.5863 entry=68.890000 exit=69.120000
+16:11:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=29m pnl=-0.095% price=1662.850000 entry=1661.280000
+16:11:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=17m pnl=-0.262% price=0.078513 entry=0.078307
+16:11:42 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $149.26 @ 69.070000  (balance $746.29 -> $597.03)
+16:11:42 [INFO] drift.main: OPEN  SHORT SOL | prob=0.227 entry=69.070000 TP=68.655580 SL=69.277210 size=$149.26
+16:16:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=34m pnl=-0.148% price=1663.740000 entry=1661.280000
+16:16:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=22m pnl=-0.278% price=0.078525 entry=0.078307
+16:16:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=-0.029% price=69.090000 entry=69.070000
+16:18:27 [INFO] drift.main: RSI15  BTC LONG  — 15m RSI=44.8 trend=+0.05%
+16:18:27 [INFO] drift.executor: [PAPER] OPEN LONG BTC: $119.41 @ 62395.600000  (balance $597.03 -> $477.63)
+16:18:27 [INFO] drift.main: OPEN  LONG BTC | prob=0.115 entry=62395.600000 TP=62832.369200 SL=62177.215400 size=$119.41
+16:21:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=39m pnl=-0.073% price=1662.500000 entry=1661.280000
+16:21:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=27m pnl=-0.241% price=0.078496 entry=0.078307
+16:21:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.043% price=69.040000 entry=69.070000
+16:21:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=3m pnl=+0.027% price=62412.500000 entry=62395.600000
+16:26:39 [INFO] drift.main: HOLD  ETH SHORT | elapsed=44m pnl=-0.162% price=1663.970000 entry=1661.280000
+16:26:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=32m pnl=-0.285% price=0.078531 entry=0.078307
+16:26:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=15m pnl=-0.029% price=69.090000 entry=69.070000
+16:26:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=8m pnl=+0.128% price=62475.200000 entry=62395.600000
+16:27:42 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1661.280000 exit=1664.000000  PnL=-0.3581 USDC (-0.16%)  bal=$603.48
+16:27:42 [INFO] drift.main: CLOSE ETH | reason=TIME pnl=$-0.3581 entry=1661.280000 exit=1664.000000
+16:31:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=37m pnl=-0.272% price=0.078520 entry=0.078307
+16:31:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=20m pnl=-0.188% price=69.200000 entry=69.070000
+16:31:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=13m pnl=+0.156% price=62493.000000 entry=62395.600000
+16:36:39 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=42m pnl=-0.357% price=0.078587 entry=0.078307
+16:36:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=25m pnl=-0.145% price=69.170000 entry=69.070000
+16:36:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=18m pnl=+0.150% price=62489.300000 entry=62395.600000
+16:39:34 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078307 exit=0.078589  PnL=-0.5382 USDC (-0.36%)  bal=$715.11
+16:39:34 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.5382 entry=0.078307 exit=0.078589
+16:41:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=30m pnl=-0.188% price=69.200000 entry=69.070000
+16:41:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=23m pnl=+0.204% price=62523.000000 entry=62395.600000
+16:41:41 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $143.02 @ 0.078639  (balance $715.11 -> $572.09)
+16:41:41 [INFO] drift.main: OPEN  LONG DOGE | prob=0.082 entry=0.078639 TP=0.079268 SL=0.078324 size=$143.02
+16:46:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=35m pnl=-0.145% price=69.170000 entry=69.070000
+16:46:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=28m pnl=+0.287% price=62574.400000 entry=62395.600000
+16:46:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=+0.007% price=0.078644 entry=0.078639
+16:51:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=40m pnl=-0.130% price=69.160000 entry=69.070000
+16:51:39 [INFO] drift.main: HOLD  BTC LONG | elapsed=33m pnl=+0.299% price=62582.400000 entry=62395.600000
+16:51:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=+0.025% price=0.078659 entry=0.078639
+16:54:56 [INFO] drift.executor: [PAPER] CLOSE LONG BTC: entry=62395.600000 exit=62530.200000  PnL=+0.1143 USDC (+0.22%)  bal=$691.61
+16:54:56 [INFO] drift.main: CLOSE BTC | reason=TRAIL pnl=$0.1143 entry=62395.600000 exit=62530.200000
+16:56:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=45m pnl=-0.188% price=69.200000 entry=69.070000
+16:56:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=15m pnl=-0.017% price=0.078626 entry=0.078639
+16:56:42 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.070000 exit=69.200000  PnL=-0.4600 USDC (-0.19%)  bal=$840.41
+16:56:42 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.4600 entry=69.070000 exit=69.200000
+16:58:16 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $168.08 @ 69.190000  (balance $840.41 -> $672.33)
+16:58:16 [INFO] drift.main: OPEN  SHORT SOL | prob=0.232 entry=69.190000 TP=68.774860 SL=69.397570 size=$168.08
+17:01:39 [INFO] drift.main: HOLD  DOGE LONG | elapsed=20m pnl=+0.137% price=0.078747 entry=0.078639
+17:01:39 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.000% price=69.190000 entry=69.190000
+17:06:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=25m pnl=+0.154% price=0.078760 entry=0.078639
+17:06:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.145% price=69.290000 entry=69.190000
+17:07:26 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.190000 exit=69.400000  PnL=-0.7118 USDC (-0.30%)  bal=$839.70
+17:07:26 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7118 entry=69.190000 exit=69.400000
+17:09:46 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $167.94 @ 69.410000  (balance $839.70 -> $671.76)
+17:09:46 [INFO] drift.main: OPEN  SHORT SOL | prob=0.256 entry=69.410000 TP=68.993540 SL=69.618230 size=$167.94
+17:11:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=30m pnl=+0.203% price=0.078798 entry=0.078639
+17:11:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.043% price=69.440000 entry=69.410000
+17:14:10 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.410000 exit=69.620000  PnL=-0.7096 USDC (-0.30%)  bal=$838.99
+17:14:10 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7096 entry=69.410000 exit=69.620000
+17:16:16 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $167.80 @ 69.620000  (balance $838.99 -> $671.19)
+17:16:16 [INFO] drift.main: OPEN  SHORT SOL | prob=0.201 entry=69.620000 TP=69.202280 SL=69.828860 size=$167.80
+17:16:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=35m pnl=+0.334% price=0.078901 entry=0.078639
+17:16:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=0m pnl=+0.000% price=69.620000 entry=69.620000
+17:19:16 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078639 exit=0.078928  PnL=+0.3542 USDC (+0.37%)  bal=$814.57
+17:19:16 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.3542 entry=0.078639 exit=0.078928
+17:21:12 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $162.91 @ 0.078912  (balance $814.57 -> $651.65)
+17:21:12 [INFO] drift.main: OPEN  LONG DOGE | prob=0.070 entry=0.078912 TP=0.079543 SL=0.078596 size=$162.91
+17:21:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=5m pnl=+0.086% price=69.560000 entry=69.620000
+17:21:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=0m pnl=+0.000% price=0.078912 entry=0.078912
+17:23:39 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $130.33 @ 1663.010000  (balance $651.65 -> $521.32)
+17:23:39 [INFO] drift.main: OPEN  SHORT ETH | prob=0.118 entry=1663.010000 TP=1651.368930 SL=1668.830535 size=$130.33
+17:26:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=10m pnl=+0.460% price=69.300000 entry=69.620000
+17:26:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=5m pnl=-0.294% price=0.078680 entry=0.078912
+17:26:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=3m pnl=+0.055% price=1662.100000 entry=1663.010000
+17:28:14 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.620000 exit=69.320000  PnL=+0.5217 USDC (+0.43%)  bal=$689.64
+17:28:14 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$0.5217 entry=69.620000 exit=69.320000
+17:30:09 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $137.93 @ 69.380000  (balance $689.64 -> $551.71)
+17:30:09 [INFO] drift.main: OPEN  SHORT SOL | prob=0.256 entry=69.380000 TP=68.963720 SL=69.588140 size=$137.93
+17:31:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=10m pnl=-0.175% price=0.078774 entry=0.078912
+17:31:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=8m pnl=-0.057% price=1663.950000 entry=1663.010000
+17:31:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.029% price=69.400000 entry=69.380000
+17:36:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=15m pnl=-0.171% price=0.078776 entry=0.078912
+17:36:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=13m pnl=+0.078% price=1661.710000 entry=1663.010000
+17:36:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=+0.101% price=69.310000 entry=69.380000
+17:41:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=20m pnl=-0.197% price=0.078756 entry=0.078912
+17:41:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=18m pnl=+0.030% price=1662.510000 entry=1663.010000
+17:41:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.173% price=69.500000 entry=69.380000
+17:46:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=25m pnl=-0.166% price=0.078781 entry=0.078912
+17:46:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=23m pnl=+0.031% price=1662.500000 entry=1663.010000
+17:46:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=-0.029% price=69.400000 entry=69.380000
+17:51:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=30m pnl=-0.100% price=0.078833 entry=0.078912
+17:51:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=28m pnl=+0.027% price=1662.560000 entry=1663.010000
+17:51:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=22m pnl=-0.173% price=69.500000 entry=69.380000
+17:56:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=35m pnl=+0.056% price=0.078956 entry=0.078912
+17:56:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=33m pnl=+0.029% price=1662.520000 entry=1663.010000
+17:56:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=27m pnl=-0.086% price=69.440000 entry=69.380000
+18:01:40 [INFO] drift.main: HOLD  DOGE LONG | elapsed=40m pnl=-0.178% price=0.078771 entry=0.078912
+18:01:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=38m pnl=+0.161% price=1660.330000 entry=1663.010000
+18:01:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=32m pnl=-0.072% price=69.430000 entry=69.380000
+18:06:12 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078912 exit=0.078705  PnL=-0.6216 USDC (-0.26%)  bal=$714.01
+18:06:12 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.6216 entry=0.078912 exit=0.078705
+18:06:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=43m pnl=+0.262% price=1658.660000 entry=1663.010000
+18:06:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=37m pnl=+0.130% price=69.290000 entry=69.380000
+18:08:12 [INFO] drift.executor: [PAPER] OPEN SHORT DOGE: $142.80 @ 0.078705  (balance $714.01 -> $571.20)
+18:08:12 [INFO] drift.main: OPEN  SHORT DOGE | prob=0.064 entry=0.078705 TP=0.078075 SL=0.079020 size=$142.80
+18:09:51 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1663.010000 exit=1659.940000  PnL=+0.0842 USDC (+0.18%)  bal=$701.62
+18:09:51 [INFO] drift.main: CLOSE ETH | reason=TRAIL pnl=$0.0842 entry=1663.010000 exit=1659.940000
+18:11:26 [INFO] drift.main: === Discovery cycle starting ===
+18:11:26 [INFO] drift.main: TEST_SYMBOLS override: ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+18:11:26 [INFO] drift.main: Top movers (Drift-listed): ['BTC', 'ETH', 'XRP', 'DOGE', 'SOL']
+18:11:26 [INFO] drift.main: Active watchlist: ['DOGE', 'ETH', 'XRP', 'SOL', 'BTC']
+18:11:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=42m pnl=+0.115% price=69.300000 entry=69.380000
+18:11:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=3m pnl=+0.000% price=0.078705 entry=0.078705
+18:15:23 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $140.32 @ 1660.270000  (balance $701.62 -> $561.30)
+18:15:23 [INFO] drift.main: OPEN  SHORT ETH | prob=0.122 entry=1660.270000 TP=1648.648110 SL=1666.080945 size=$140.32
+18:16:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=47m pnl=+0.115% price=69.300000 entry=69.380000
+18:16:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=8m pnl=-0.042% price=0.078738 entry=0.078705
+18:16:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=1m pnl=-0.022% price=1660.640000 entry=1660.270000
+18:20:18 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.380000 exit=69.400000  PnL=-0.2053 USDC (-0.03%)  bal=$699.02
+18:20:18 [INFO] drift.main: CLOSE SOL | reason=TIME pnl=$-0.2053 entry=69.380000 exit=69.400000
+18:21:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=13m pnl=-0.012% price=0.078715 entry=0.078705
+18:21:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=6m pnl=-0.029% price=1660.750000 entry=1660.270000
+18:22:18 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $139.80 @ 69.420000  (balance $699.02 -> $559.21)
+18:22:18 [INFO] drift.main: OPEN  SHORT SOL | prob=0.250 entry=69.420000 TP=69.003480 SL=69.628260 size=$139.80
+18:26:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=18m pnl=-0.105% price=0.078788 entry=0.078705
+18:26:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=11m pnl=-0.162% price=1662.960000 entry=1660.270000
+18:26:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.130% price=69.510000 entry=69.420000
+18:31:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=23m pnl=-0.096% price=0.078781 entry=0.078705
+18:31:40 [INFO] drift.main: HOLD  ETH SHORT | elapsed=16m pnl=-0.102% price=1661.960000 entry=1660.270000
+18:31:40 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=-0.014% price=69.430000 entry=69.420000
+18:36:40 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=28m pnl=-0.162% price=0.078833 entry=0.078705
+18:36:41 [INFO] drift.main: HOLD  ETH SHORT | elapsed=21m pnl=-0.114% price=1662.160000 entry=1660.270000
+18:36:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=14m pnl=-0.058% price=69.460000 entry=69.420000
+18:41:41 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=33m pnl=-0.003% price=0.078708 entry=0.078705
+18:41:41 [INFO] drift.main: HOLD  ETH SHORT | elapsed=26m pnl=-0.041% price=1660.950000 entry=1660.270000
+18:41:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=19m pnl=+0.101% price=69.350000 entry=69.420000
+18:46:40 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1660.270000 exit=1666.590000  PnL=-0.7025 USDC (-0.38%)  bal=$698.84
+18:46:40 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.7025 entry=1660.270000 exit=1666.590000
+18:46:41 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=38m pnl=-0.267% price=0.078915 entry=0.078705
+18:46:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=24m pnl=-0.245% price=69.590000 entry=69.420000
+18:46:48 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.420000 exit=69.660000  PnL=-0.6511 USDC (-0.35%)  bal=$837.99
+18:46:48 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.6511 entry=69.420000 exit=69.660000
+18:49:07 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $167.60 @ 69.630000  (balance $837.99 -> $670.39)
+18:49:08 [INFO] drift.main: OPEN  SHORT SOL | prob=0.227 entry=69.630000 TP=69.212220 SL=69.838890 size=$167.60
+18:51:41 [INFO] drift.main: HOLD  DOGE SHORT | elapsed=43m pnl=-0.195% price=0.078859 entry=0.078705
+18:51:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=3m pnl=+0.014% price=69.620000 entry=69.630000
+18:53:12 [INFO] drift.executor: [PAPER] CLOSE SHORT DOGE: entry=0.078705 exit=0.078849  PnL=-0.4334 USDC (-0.18%)  bal=$812.76
+18:53:12 [INFO] drift.main: CLOSE DOGE | reason=TIME pnl=$-0.4334 entry=0.078705 exit=0.078849
+18:55:38 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $162.55 @ 0.078808  (balance $812.76 -> $650.21)
+18:55:38 [INFO] drift.main: OPEN  LONG DOGE | prob=0.061 entry=0.078808 TP=0.079439 SL=0.078493 size=$162.55
+18:56:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=8m pnl=-0.029% price=69.650000 entry=69.630000
+18:56:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=1m pnl=+0.000% price=0.078808 entry=0.078808
+19:01:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=13m pnl=-0.101% price=69.700000 entry=69.630000
+19:01:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=6m pnl=+0.054% price=0.078851 entry=0.078808
+19:06:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=18m pnl=+0.029% price=69.610000 entry=69.630000
+19:06:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=11m pnl=-0.015% price=0.078797 entry=0.078808
+19:11:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=23m pnl=-0.172% price=69.750000 entry=69.630000
+19:11:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=16m pnl=+0.203% price=0.078968 entry=0.078808
+19:12:34 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.630000 exit=69.850000  PnL=-0.7307 USDC (-0.32%)  bal=$817.07
+19:12:34 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7307 entry=69.630000 exit=69.850000
+19:14:26 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $163.41 @ 69.740000  (balance $817.07 -> $653.66)
+19:14:26 [INFO] drift.main: OPEN  SHORT SOL | prob=0.237 entry=69.740000 TP=69.321560 SL=69.949220 size=$163.41
+19:16:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=21m pnl=+0.153% price=0.078928 entry=0.078808
+19:16:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=2m pnl=-0.086% price=69.800000 entry=69.740000
+19:21:03 [INFO] drift.executor: [PAPER] CLOSE LONG DOGE: entry=0.078808 exit=0.078930  PnL=+0.0560 USDC (+0.15%)  bal=$816.27
+19:21:03 [INFO] drift.main: CLOSE DOGE | reason=TRAIL pnl=$0.0560 entry=0.078808 exit=0.078930
+19:21:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=7m pnl=-0.100% price=69.810000 entry=69.740000
+19:23:01 [INFO] drift.executor: [PAPER] OPEN LONG DOGE: $163.25 @ 0.079008  (balance $816.27 -> $653.01)
+19:23:01 [INFO] drift.main: OPEN  LONG DOGE | prob=0.066 entry=0.079008 TP=0.079640 SL=0.078692 size=$163.25
+19:26:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=12m pnl=-0.043% price=69.770000 entry=69.740000
+19:26:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=4m pnl=+0.047% price=0.079045 entry=0.079008
+19:31:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=17m pnl=-0.072% price=69.790000 entry=69.740000
+19:31:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=9m pnl=+0.010% price=0.079016 entry=0.079008
+19:34:37 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $130.60 @ 1665.730000  (balance $653.01 -> $522.41)
+19:34:37 [INFO] drift.main: OPEN  SHORT ETH | prob=0.119 entry=1665.730000 TP=1654.069890 SL=1671.560055 size=$130.60
+19:36:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=22m pnl=-0.201% price=69.880000 entry=69.740000
+19:36:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=14m pnl=+0.051% price=0.079048 entry=0.079008
+19:36:41 [INFO] drift.main: HOLD  ETH SHORT | elapsed=2m pnl=-0.120% price=1667.730000 entry=1665.730000
+19:38:32 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.740000 exit=69.990000  PnL=-0.7819 USDC (-0.36%)  bal=$685.04
+19:38:32 [INFO] drift.main: CLOSE SOL | reason=SL pnl=$-0.7819 entry=69.740000 exit=69.990000
+19:39:51 [INFO] drift.executor: [PAPER] CLOSE SHORT ETH: entry=1665.730000 exit=1671.850000  PnL=-0.6366 USDC (-0.37%)  bal=$815.01
+19:39:51 [INFO] drift.main: CLOSE ETH | reason=SL pnl=$-0.6366 entry=1665.730000 exit=1671.850000
+19:40:42 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $163.00 @ 69.990000  (balance $815.01 -> $652.01)
+19:40:42 [INFO] drift.main: OPEN  SHORT SOL | prob=0.254 entry=69.990000 TP=69.570060 SL=70.199970 size=$163.00
+19:41:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=19m pnl=+0.175% price=0.079146 entry=0.079008
+19:41:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=-0.029% price=70.010000 entry=69.990000
+19:46:16 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.990000 exit=69.920000  PnL=-0.0326 USDC (+0.10%)  bal=$814.98
+19:46:16 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$-0.0326 entry=69.990000 exit=69.920000
+19:46:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=24m pnl=+0.002% price=0.079009 entry=0.079008
+19:48:06 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $163.00 @ 69.950000  (balance $814.98 -> $651.98)
+19:48:06 [INFO] drift.main: OPEN  SHORT SOL | prob=0.244 entry=69.950000 TP=69.530300 SL=70.159850 size=$163.00
+19:51:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=29m pnl=+0.073% price=0.079066 entry=0.079008
+19:51:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=4m pnl=-0.043% price=69.980000 entry=69.950000
+19:56:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=34m pnl=-0.075% price=0.078949 entry=0.079008
+19:56:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=9m pnl=+0.186% price=69.820000 entry=69.950000
+19:57:49 [INFO] drift.executor: [PAPER] CLOSE SHORT SOL: entry=69.950000 exit=69.870000  PnL=-0.0092 USDC (+0.11%)  bal=$814.97
+19:57:49 [INFO] drift.main: CLOSE SOL | reason=TRAIL pnl=$-0.0092 entry=69.950000 exit=69.870000
+20:00:34 [INFO] drift.executor: [PAPER] OPEN SHORT SOL: $162.99 @ 69.910000  (balance $814.97 -> $651.97)
+20:00:34 [INFO] drift.main: OPEN  SHORT SOL | prob=0.283 entry=69.910000 TP=69.490540 SL=70.119730 size=$162.99
+20:01:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=39m pnl=+0.052% price=0.079049 entry=0.079008
+20:01:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=1m pnl=+0.114% price=69.830000 entry=69.910000
+20:06:36 [INFO] drift.executor: [PAPER] OPEN SHORT ETH: $130.39 @ 1665.110000  (balance $651.97 -> $521.58)
+20:06:36 [INFO] drift.main: OPEN  SHORT ETH | prob=0.126 entry=1665.110000 TP=1653.454230 SL=1670.937885 size=$130.39
+20:06:41 [INFO] drift.main: HOLD  DOGE LONG | elapsed=44m pnl=-0.108% price=0.078923 entry=0.079008
+20:06:41 [INFO] drift.main: HOLD  SOL SHORT | elapsed=6m pnl=+0.329% price=69.680000 entry=69.910000
+20:06:41 [INFO] drift.main: HOLD  ETH SHORT | elapsed=0m pnl=+0.000% price=1665.110000 entry=1665.110000
+20:07:13 [INFO] drift.main: Bot stopped.
